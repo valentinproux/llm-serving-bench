@@ -14,15 +14,23 @@ import argparse
 import asyncio
 import json
 import time
+from collections.abc import AsyncIterator
 
 
-class FakeServer:
-    def __init__(self, ttft: float = 0.02, token: float = 0.002, model: str = "fake-model", fail_every: int = 0):
-        self.ttft = ttft
-        self.token = token
+class OpenAICompatServer:
+    """Minimal HTTP/1.1 server for the part of the OpenAI API the benchmark uses. Subclasses provide the tokens."""
+
+    def __init__(self, model: str, fail_every: int = 0):
         self.model = model
         self.fail_every = fail_every  # every n-th completion request answers HTTP 500 (0: never)
         self.completions = 0
+
+    def count_prompt(self, req: dict) -> int:
+        raise NotImplementedError
+
+    def generate(self, req: dict) -> AsyncIterator[str]:
+        """Yield the text of each generated token."""
+        raise NotImplementedError
 
     async def handle(self, reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
         try:
@@ -61,8 +69,7 @@ class FakeServer:
         await writer.drain()
 
     async def stream_completion(self, req: dict, writer: asyncio.StreamWriter) -> None:
-        n = int(req.get("max_tokens", 16))
-        prompt_tokens = sum(len(m["content"].split()) for m in req["messages"])
+        prompt_tokens = self.count_prompt(req)
         writer.write(b"HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nTransfer-Encoding: chunked\r\n\r\n")
 
         async def event(obj: dict | str) -> None:
@@ -74,16 +81,34 @@ class FakeServer:
         base = {"id": "fake", "object": "chat.completion.chunk", "created": int(time.time()), "model": self.model}
         # Like vLLM, the first chunk carries the role and no text: it must not count as the first token.
         await event({**base, "choices": [{"index": 0, "delta": {"role": "assistant", "content": ""}}]})
-        await asyncio.sleep(self.ttft)
-        for i in range(n):
-            if i:
-                await asyncio.sleep(self.token)
-            await event({**base, "choices": [{"index": 0, "delta": {"content": f" t{i}"}}]})
+        n = 0
+        async for text in self.generate(req):
+            n += 1
+            await event({**base, "choices": [{"index": 0, "delta": {"content": text}}]})
         usage = {"prompt_tokens": prompt_tokens, "completion_tokens": n, "total_tokens": prompt_tokens + n}
         await event({**base, "choices": [], "usage": usage})
         await event("[DONE]")
         writer.write(b"0\r\n\r\n")
         await writer.drain()
+
+
+class FakeServer(OpenAICompatServer):
+    """Known timings: first token after `ttft` seconds, then one token every `token` seconds, no compute limit."""
+
+    def __init__(self, ttft: float = 0.02, token: float = 0.002, model: str = "fake-model", fail_every: int = 0):
+        super().__init__(model, fail_every)
+        self.ttft = ttft
+        self.token = token
+
+    def count_prompt(self, req: dict) -> int:
+        return sum(len(m["content"].split()) for m in req["messages"])
+
+    async def generate(self, req: dict) -> AsyncIterator[str]:
+        await asyncio.sleep(self.ttft)
+        for i in range(int(req.get("max_tokens", 16))):
+            if i:
+                await asyncio.sleep(self.token)
+            yield f" t{i}"
 
 
 async def serve(host: str, port: int, **kwargs) -> None:

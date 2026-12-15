@@ -76,12 +76,22 @@ def fake_command(cfg: ServerConfig, port: int) -> list[str]:
     ] + list(cfg.extra_args)
 
 
+def transformers_command(cfg: ServerConfig, port: int) -> list[str]:
+    if cfg.tensor_parallel_size != 1 or cfg.quantization or cfg.speculative or cfg.enable_prefix_caching:
+        raise ValueError(f"{cfg.id}: the transformers reference runs one fp16 model on one GPU, without options")
+    return [
+        sys.executable, "-m", "bench.hf_server",
+        "--model", cfg.model, "--served-model-name", cfg.id, "--port", str(port),
+        "--dtype", {"half": "float16", "float16": "float16"}[cfg.dtype], "--seed", str(cfg.seed),
+    ] + list(cfg.extra_args)  # fmt: skip
+
+
 def command(cfg: ServerConfig, port: int) -> list[str]:
     if cfg.engine == "vllm":
         return vllm_command(cfg, port)
-    if cfg.engine == "fake":
-        return fake_command(cfg, port)
-    raise NotImplementedError(f"engine {cfg.engine!r} is not implemented yet")
+    if cfg.engine == "transformers":
+        return transformers_command(cfg, port)
+    return fake_command(cfg, port)
 
 
 def server_env() -> dict[str, str]:

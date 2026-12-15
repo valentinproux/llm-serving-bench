@@ -44,6 +44,8 @@ SMOKE = (
     # Pilot (2026-12-15): a 0.5B draft before the 7B is refused (vocab_size 151936 vs 152064), see
     # docs/compatibilite.md. Replaced by ngram speculative decoding, tested on the AWQ 7B (one T4) and on the
     # fp16 7B (two T4 in tensor parallel), the two 7B set-ups of the plan.
+    # Naive reference (bench.hf_server): checks the transformers code path on the GPU before the stage 3 series.
+    ServerConfig(id="smoke-transformers", model="Qwen/Qwen2.5-1.5B-Instruct", engine="transformers"),
     ServerConfig(
         id="smoke-spec-ngram-awq",
         model="Qwen/Qwen2.5-7B-Instruct-AWQ",
