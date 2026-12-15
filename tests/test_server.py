@@ -40,3 +40,13 @@ def test_fake_server_process_starts_and_stops(tmp_path):
     with srv:
         assert srv.proc.poll() is None
     assert srv.proc.poll() is not None
+
+
+def test_compat_smoke_reports_success_and_failure(tmp_path):
+    from bench.compat import smoke
+    from tests.conftest import free_port
+
+    ok = smoke(ServerConfig(id="f", model="none", engine="fake"), free_port(), tmp_path, 30)
+    assert ok["ok"] and ok["output_tokens"] == 32
+    bad = smoke(ServerConfig(id="b", model="none", engine="fake", extra_args=("--nope",)), free_port(), tmp_path, 30)
+    assert not bad["ok"] and bad["stage"] == "start"

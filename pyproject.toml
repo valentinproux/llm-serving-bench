@@ -35,7 +35,12 @@ pythonpath = ["."]
 [tool.ruff]
 line-length = 120
 target-version = "py310"
+# Generated notebooks (scripts/make_kaggle_notebook.py)
+extend-exclude = ["kaggle"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
 ignore = ["B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/make_kaggle_notebook.py" = ["E501"]  # notebook source kept verbatim
