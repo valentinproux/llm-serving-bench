@@ -1,0 +1,236 @@
+[{"stream_name":"stderr","time":10.803419387,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":10.803491354,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":12.157373936,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.157404042,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.157408667,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.157412215,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.850610913,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.850638675999999,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.850643673,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.850647465,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.298019459,"data":"Tue Dec 15 09:44:56 2026       \r\n"}
+,{"stream_name":"stdout","time":14.298046186,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":14.298050925,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\r\n"}
+,{"stream_name":"stdout","time":14.298054618,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":14.298058152,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\r\n"}
+,{"stream_name":"stdout","time":14.29806164,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\r\n"}
+,{"stream_name":"stdout","time":14.298065041,"data":"|                                         |                        |               MIG M. |\r\n"}
+,{"stream_name":"stdout","time":14.298068442,"data":"|=========================================+========================+======================|\r\n"}
+,{"stream_name":"stdout","time":14.400342435,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":14.400365219,"data":"| N/A   58C    P8             13W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":14.400370415,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":14.400373996999999,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":14.400377542,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":14.400381157,"data":"| N/A   58C    P8             13W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":14.400386248,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":14.400402019,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":14.400404562,"data":"\r\n"}
+,{"stream_name":"stdout","time":14.400406777,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":14.400409194,"data":"| Processes:                                                                              |\r\n"}
+,{"stream_name":"stdout","time":14.400411548,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\r\n"}
+,{"stream_name":"stdout","time":14.40041382,"data":"|        ID   ID                                                               Usage      |\r\n"}
+,{"stream_name":"stdout","time":14.400416093,"data":"|=========================================================================================|\r\n"}
+,{"stream_name":"stdout","time":14.400418372,"data":"|  No running processes found                                                             |\r\n"}
+,{"stream_name":"stdout","time":14.400420733,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stderr","time":14.830843029,"data":"Cloning into '/tmp/llm-serving-bench'...\n"}
+,{"stream_name":"stderr","time":15.033117333,"data":"Cloning into '/tmp/llm-serving-bench'...\n"}
+,{"stream_name":"stderr","time":15.033157336,"data":"\n"}
+,{"stream_name":"stderr","time":15.033162812,"data":"Cloning into '/tmp/llm-serving-bench'...\n"}
+,{"stream_name":"stdout","time":16.120888306,"data":"cf7ba546df03090209aef9ba727a5b2261563388 Prépare la session pilote Kaggle et la vérification de compatibilité\n"}
+,{"stream_name":"stdout","time":16.12091714,"data":"\n"}
+,{"stream_name":"stdout","time":345.880656692,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":345.880696477,"data":"google-adk 2.7.1 requires opentelemetry-api\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-api 1.46.1 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":345.880701354,"data":"google-adk 2.7.1 requires opentelemetry-sdk\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-sdk 1.46.1 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":349.988860214,"data":"  Installing build dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":350.090789917,"data":"  Checking if build backend supports build_editable ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":350.293917866,"data":"  Getting requirements to build editable ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":352.323672936,"data":"  Installing backend dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":352.52730324,"data":"  Preparing editable metadata (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":352.679632677,"data":"  Building editable for llm-serving-bench (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":370.684629819,"data":"vllm 0.33.0 | torch 2.14.0+cu130 | cuda 13.0 | gpus 2\r\n"}
+,{"stream_name":"stdout","time":1274.238454976,"data":"[pilot] 6 points to measure, 0 already done -\u003e results/pilot/results.jsonl\n"}
+,{"stream_name":"stdout","time":1274.23850349,"data":"== server qwen1.5b-fp16: 6 points\n"}
+,{"stream_name":"stdout","time":1274.238510385,"data":"   ready in 167 s\n"}
+,{"stream_name":"stdout","time":1274.238515575,"data":"   chat          c=1   rep=0      48.8 tok/s  TTFT p50    91.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":1274.238527958,"data":"   chat          c=1   rep=1      48.9 tok/s  TTFT p50    91.4 ms  errors 0\n"}
+,{"stream_name":"stdout","time":1274.238531576,"data":"   chat          c=1   rep=2      48.9 tok/s  TTFT p50    91.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":1274.238535021,"data":"   chat          c=16  rep=0     611.4 tok/s  TTFT p50   638.0 ms  errors 0\n"}
+,{"stream_name":"stdout","time":1274.238538563,"data":"   chat          c=16  rep=1     615.5 tok/s  TTFT p50   634.2 ms  errors 0\n"}
+,{"stream_name":"stdout","time":1274.238541991,"data":"   chat          c=16  rep=2     613.8 tok/s  TTFT p50   671.5 ms  errors 0\n"}
+,{"stream_name":"stdout","time":1274.238545516,"data":"--\u003e exit code 0 (run_pilot.log)\n"}
+,{"stream_name":"stdout","time":1556.403075836,"data":" 62%|██████▎   | 20/32 [01:46\u003c01:02,  5.22s/it]\n"}
+,{"stream_name":"stdout","time":1556.40311201,"data":" 66%|██████▌   | 21/32 [01:51\u003c00:57,  5.26s/it]\n"}
+,{"stream_name":"stdout","time":1556.403118176,"data":" 69%|██████▉   | 22/32 [01:56\u003c00:52,  5.27s/it]\n"}
+,{"stream_name":"stdout","time":1556.403123371,"data":" 72%|███████▏  | 23/32 [02:02\u003c00:47,  5.26s/it]\n"}
+,{"stream_name":"stdout","time":1556.403128653,"data":" 75%|███████▌  | 24/32 [02:07\u003c00:41,  5.25s/it]\n"}
+,{"stream_name":"stdout","time":1556.40313372,"data":" 78%|███████▊  | 25/32 [02:12\u003c00:36,  5.23s/it]\n"}
+,{"stream_name":"stdout","time":1556.403138253,"data":" 81%|████████▏ | 26/32 [02:17\u003c00:31,  5.22s/it]\n"}
+,{"stream_name":"stdout","time":1556.403142621,"data":" 84%|████████▍ | 27/32 [02:22\u003c00:26,  5.21s/it]\n"}
+,{"stream_name":"stdout","time":1556.403147137,"data":" 88%|████████▊ | 28/32 [02:28\u003c00:20,  5.20s/it]\n"}
+,{"stream_name":"stdout","time":1556.403151634,"data":" 91%|█████████ | 29/32 [02:33\u003c00:15,  5.18s/it]\n"}
+,{"stream_name":"stdout","time":1556.403156956,"data":" 94%|█████████▍| 30/32 [02:38\u003c00:10,  5.18s/it]\n"}
+,{"stream_name":"stdout","time":1556.403161566,"data":" 97%|█████████▋| 31/32 [02:43\u003c00:05,  5.17s/it]\n"}
+,{"stream_name":"stdout","time":1556.403166675,"data":"100%|██████████| 32/32 [02:48\u003c00:00,  5.18s/it]\n"}
+,{"stream_name":"stdout","time":1556.403171542,"data":"100%|██████████| 32/32 [02:48\u003c00:00,  5.27s/it]\n"}
+,{"stream_name":"stdout","time":1556.403175872,"data":"tip: install termplotlib and gnuplot to plot the metrics\n"}
+,{"stream_name":"stdout","time":1556.403181418,"data":"============ Serving Benchmark Result ============\n"}
+,{"stream_name":"stdout","time":1556.403185709,"data":"Successful requests:                     32        \n"}
+,{"stream_name":"stdout","time":1556.403190455,"data":"Failed requests:                         0         \n"}
+,{"stream_name":"stdout","time":1556.403195303,"data":"Maximum request concurrency:             1         \n"}
+,{"stream_name":"stdout","time":1556.403200295,"data":"Benchmark duration (s):                  168.67    \n"}
+,{"stream_name":"stdout","time":1556.403204555,"data":"Total input tokens:                      9120      \n"}
+,{"stream_name":"stdout","time":1556.403208837,"data":"Total generated tokens:                  8192      \n"}
+,{"stream_name":"stdout","time":1556.403213168,"data":"Request throughput (req/s):              0.19      \n"}
+,{"stream_name":"stdout","time":1556.403217398,"data":"Output token throughput (tok/s):         48.57     \n"}
+,{"stream_name":"stdout","time":1556.403230078,"data":"Peak output token throughput (tok/s):    56.00     \n"}
+,{"stream_name":"stdout","time":1556.403233965,"data":"Peak concurrent requests:                2.00      \n"}
+,{"stream_name":"stdout","time":1556.403237416,"data":"Total token throughput (tok/s):          102.64    \n"}
+,{"stream_name":"stdout","time":1556.403240812,"data":"---------------Time to First Token----------------\n"}
+,{"stream_name":"stdout","time":1556.403244313,"data":"Mean TTFT (ms):                          120.46    \n"}
+,{"stream_name":"stdout","time":1556.403248285,"data":"Median TTFT (ms):                        90.48     \n"}
+,{"stream_name":"stdout","time":1556.403252201,"data":"P99 TTFT (ms):                           775.83    \n"}
+,{"stream_name":"stdout","time":1556.4032556,"data":"-----Time per Output Token (excl. 1st token)------\n"}
+,{"stream_name":"stdout","time":1556.403258994,"data":"Mean TPOT (ms):                          20.20     \n"}
+,{"stream_name":"stdout","time":1556.403262196,"data":"Median TPOT (ms):                        20.02     \n"}
+,{"stream_name":"stdout","time":1556.403265663,"data":"P99 TPOT (ms):                           24.00     \n"}
+,{"stream_name":"stdout","time":1556.403270571,"data":"---------------Inter-token Latency----------------\n"}
+,{"stream_name":"stdout","time":1556.403274215,"data":"Mean ITL (ms):                           20.20     \n"}
+,{"stream_name":"stdout","time":1556.403277622,"data":"Median ITL (ms):                         20.13     \n"}
+,{"stream_name":"stdout","time":1556.403281016,"data":"P99 ITL (ms):                            24.90     \n"}
+,{"stream_name":"stdout","time":1556.403284395,"data":"==================================================\n"}
+,{"stream_name":"stdout","time":1556.403287693,"data":"--\u003e exit code 0 (crosscheck_c1.log)\n"}
+,{"stream_name":"stdout","time":1602.702324257,"data":"Starting main benchmark run...\n"}
+,{"stream_name":"stdout","time":1602.702361493,"data":"Traffic request rate: inf\n"}
+,{"stream_name":"stdout","time":1602.702367387,"data":"Burstiness factor: 1.0 (Poisson process)\n"}
+,{"stream_name":"stdout","time":1602.702372396,"data":"Maximum request concurrency: 16\n"}
+,{"stream_name":"stdout","time":1602.702377038,"data":"\n"}
+,{"stream_name":"stdout","time":1602.702381763,"data":"  0%|          | 0/64 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":1602.702387207,"data":"  2%|▏         | 1/64 [00:06\u003c07:06,  6.76s/it]\n"}
+,{"stream_name":"stdout","time":1602.702392823,"data":" 19%|█▉        | 12/64 [00:06\u003c00:21,  2.41it/s]\n"}
+,{"stream_name":"stdout","time":1602.702397741,"data":" 28%|██▊       | 18/64 [00:13\u003c00:32,  1.40it/s]\n"}
+,{"stream_name":"stdout","time":1602.702402611,"data":" 44%|████▍     | 28/64 [00:13\u003c00:12,  2.77it/s]\n"}
+,{"stream_name":"stdout","time":1602.702407526,"data":" 53%|█████▎    | 34/64 [00:20\u003c00:17,  1.68it/s]\n"}
+,{"stream_name":"stdout","time":1602.702412504,"data":" 69%|██████▉   | 44/64 [00:20\u003c00:07,  2.85it/s]\n"}
+,{"stream_name":"stdout","time":1602.702417393,"data":" 78%|███████▊  | 50/64 [00:27\u003c00:07,  1.77it/s]\n"}
+,{"stream_name":"stdout","time":1602.70242257,"data":"100%|██████████| 64/64 [00:27\u003c00:00,  2.31it/s]\n"}
+,{"stream_name":"stdout","time":1602.702427655,"data":"tip: install termplotlib and gnuplot to plot the metrics\n"}
+,{"stream_name":"stdout","time":1602.702432418,"data":"============ Serving Benchmark Result ============\n"}
+,{"stream_name":"stdout","time":1602.702437599,"data":"Successful requests:                     64        \n"}
+,{"stream_name":"stdout","time":1602.702452404,"data":"Failed requests:                         0         \n"}
+,{"stream_name":"stdout","time":1602.702456579,"data":"Maximum request concurrency:             16        \n"}
+,{"stream_name":"stdout","time":1602.702460356,"data":"Benchmark duration (s):                  27.65     \n"}
+,{"stream_name":"stdout","time":1602.702464067,"data":"Total input tokens:                      18240     \n"}
+,{"stream_name":"stdout","time":1602.702467833,"data":"Total generated tokens:                  16384     \n"}
+,{"stream_name":"stdout","time":1602.702471574,"data":"Request throughput (req/s):              2.31      \n"}
+,{"stream_name":"stdout","time":1602.702475476,"data":"Output token throughput (tok/s):         592.57    \n"}
+,{"stream_name":"stdout","time":1602.702479197,"data":"Peak output token throughput (tok/s):    736.00    \n"}
+,{"stream_name":"stdout","time":1602.70248304,"data":"Peak concurrent requests:                32.00     \n"}
+,{"stream_name":"stdout","time":1602.702486972,"data":"Total token throughput (tok/s):          1252.27   \n"}
+,{"stream_name":"stdout","time":1602.702501624,"data":"---------------Time to First Token----------------\n"}
+,{"stream_name":"stdout","time":1602.702506069,"data":"Mean TTFT (ms):                          636.45    \n"}
+,{"stream_name":"stdout","time":1602.702509907,"data":"Median TTFT (ms):                        676.87    \n"}
+,{"stream_name":"stdout","time":1602.702514584,"data":"P99 TTFT (ms):                           994.12    \n"}
+,{"stream_name":"stdout","time":1602.702518747,"data":"-----Time per Output Token (excl. 1st token)------\n"}
+,{"stream_name":"stdout","time":1602.702523199,"data":"Mean TPOT (ms):                          24.59     \n"}
+,{"stream_name":"stdout","time":1602.702527508,"data":"Median TPOT (ms):                        24.30     \n"}
+,{"stream_name":"stdout","time":1602.702531673,"data":"P99 TPOT (ms):                           26.88     \n"}
+,{"stream_name":"stdout","time":1602.702535712,"data":"---------------Inter-token Latency----------------\n"}
+,{"stream_name":"stdout","time":1602.702539913,"data":"Mean ITL (ms):                           24.59     \n"}
+,{"stream_name":"stdout","time":1602.702543944,"data":"Median ITL (ms):                         23.39     \n"}
+,{"stream_name":"stdout","time":1602.702548379,"data":"P99 ITL (ms):                            27.34     \n"}
+,{"stream_name":"stdout","time":1602.70255243,"data":"==================================================\n"}
+,{"stream_name":"stdout","time":1602.702556513,"data":"--\u003e exit code 0 (crosscheck_c16.log)\n"}
+,{"stream_name":"stdout","time":2129.222940558,"data":"W1215 10:11:29.778000 663 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead\n"}
+,{"stream_name":"stdout","time":2129.223002445,"data":"W1215 10:11:29.779000 663 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead\n"}
+,{"stream_name":"stdout","time":2129.22300894,"data":"W1215 10:11:29.780000 663 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead\n"}
+,{"stream_name":"stdout","time":2129.223013232,"data":"{\"id\": \"smoke-prefix-cache\", \"ok\": true, \"stage\": \"request\", \"error\": null, \"output_tokens\": 32, \"startup_s\": 111.59672473700016, \"total_s\": 113.24957622800002}\n"}
+,{"stream_name":"stdout","time":2129.223018156,"data":"{\"id\": \"smoke-awq\", \"ok\": true, \"stage\": \"request\", \"error\": null, \"output_tokens\": 32, \"startup_s\": 169.22727341299992, \"total_s\": 171.15953776499987}\n"}
+,{"stream_name":"stdout","time":2129.223023019,"data":"{\"id\": \"smoke-gptq\", \"ok\": true, \"stage\": \"request\", \"error\": null, \"output_tokens\": 32, \"startup_s\": 174.55809110200016, \"total_s\": 176.51408345500022}\n"}
+,{"stream_name":"stdout","time":2129.223043519,"data":"{\"id\": \"smoke-spec-awq\", \"ok\": false, \"stage\": \"start\", \"error\": \"server exited with code 1, see results/pilot/compat_logs/smoke-spec-awq.log:\\n    async with build_async_engine_client(\\n               ~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        args,\\n        ^^^^^\\n        client_config=client_config,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    ) as engine_client:\\n    ^\\n  File \\\"/usr/lib/python3.13/contextlib.py\\\", line 214, in __aenter__\\n    return await anext(self.gen)\\n           ^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.13/dist-packages/vllm/entrypoints/launchers/api_server/entry.py\\\", line 60, in build_async_engine_client\\n    async with build_async_engine_client_from_engine_args(\\n               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        engine_args,\\n        ^^^^^^^^^^^^\\n        usage_context=usage_context,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n        client_config=client_config,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    ) as engine:\\n    ^\\n  File \\\"/usr/lib/python3.13/contextlib.py\\\", line 214, in __aenter__\\n    return await anext(self.gen)\\n           ^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.13/dist-packages/vllm/entrypoints/launchers/api_server/entry.py\\\", line 82, in build_async_engine_client_from_engine_args\\n    vllm_config = engine_args.create_engine_config(usage_context=usage_context)\\n  File \\\"/usr/local/lib/python3.13/dist-packages/vllm/engine/arg_utils.py\\\", line 2635, in create_engine_config\\n    speculative_config = self.create_speculative_config(\\n        target_model_config=model_config,\\n        target_parallel_config=parallel_config,\\n    )\\n  File \\\"/usr/local/lib/python3.13/dist-packages/vllm/engine/arg_utils.py\\\", line 2139, in create_speculative_config\\n    return SpeculativeConfig(**self.speculative_config)\\n  File \\\"/usr/local/lib/python3.13/dist-packages/pydantic/_internal/_dataclasses.py\\\", line 121, in __init__\\n    s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)\\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\npydantic_core._pydantic_core.ValidationError: 1 validation error for SpeculativeConfig\\n  Value error, Target and draft model should have the same vocabulary size. Target model vocab_size=152064. Draft model vocab_size=151936. Using models with different tokenizers can cause out-of-bounds errors during speculative decoding. [type=value_error, input_value=ArgsKwargs((), {'model': ...very_timeout_sec=120))}), input_type=ArgsKwargs]\\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error\"}\n"}
+,{"stream_name":"stdout","time":2129.223064887,"data":"--\u003e exit code 0 (compat.log)\n"}
+,{"stream_name":"stdout","time":2129.224606829,"data":"{\n"}
+,{"stream_name":"stdout","time":2129.224626505,"data":" \"versions\": {\n"}
+,{"stream_name":"stdout","time":2129.224630791,"data":"  \"vllm\": \"0.33.0\",\n"}
+,{"stream_name":"stdout","time":2129.224634329,"data":"  \"torch\": \"2.14.0\",\n"}
+,{"stream_name":"stdout","time":2129.224637716,"data":"  \"transformers\": \"5.20.2\",\n"}
+,{"stream_name":"stdout","time":2129.224641109,"data":"  \"cuda\": \"13.0\",\n"}
+,{"stream_name":"stdout","time":2129.224644474,"data":"  \"driver\": \"580.178.04\",\n"}
+,{"stream_name":"stdout","time":2129.224647844,"data":"  \"gpus\": [\n"}
+,{"stream_name":"stdout","time":2129.224651123,"data":"   \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":2129.224654441,"data":"   \"Tesla T4\"\n"}
+,{"stream_name":"stdout","time":2129.224657676,"data":"  ],\n"}
+,{"stream_name":"stdout","time":2129.22466079,"data":"  \"python\": \"3.13.16\"\n"}
+,{"stream_name":"stdout","time":2129.224667839,"data":" },\n"}
+,{"stream_name":"stdout","time":2129.224680267,"data":" \"compute_capability\": [\n"}
+,{"stream_name":"stdout","time":2129.224683956,"data":"  \"7.5\",\n"}
+,{"stream_name":"stdout","time":2129.224687296,"data":"  \"7.5\"\n"}
+,{"stream_name":"stdout","time":2129.224690498,"data":" ],\n"}
+,{"stream_name":"stdout","time":2129.224693683,"data":" \"quant_min_capability\": {\n"}
+,{"stream_name":"stdout","time":2129.224696946,"data":"  \"awq\": 75,\n"}
+,{"stream_name":"stdout","time":2129.224700251,"data":"  \"awq_marlin\": 75,\n"}
+,{"stream_name":"stdout","time":2129.224703547,"data":"  \"gptq\": 60,\n"}
+,{"stream_name":"stdout","time":2129.224706813,"data":"  \"gptq_marlin\": 60\n"}
+,{"stream_name":"stdout","time":2129.224710109,"data":" },\n"}
+,{"stream_name":"stdout","time":2129.224713221,"data":" \"serve_flags\": {\n"}
+,{"stream_name":"stdout","time":2129.224716443,"data":"  \"--quantization\": true,\n"}
+,{"stream_name":"stdout","time":2129.22471971,"data":"  \"--speculative-config\": true,\n"}
+,{"stream_name":"stdout","time":2129.224723046,"data":"  \"--enable-prefix-caching\": true,\n"}
+,{"stream_name":"stdout","time":2129.224726349,"data":"  \"--no-enable-prefix-caching\": false,\n"}
+,{"stream_name":"stdout","time":2129.224729751,"data":"  \"--tensor-parallel-size\": true,\n"}
+,{"stream_name":"stdout","time":2129.224733192,"data":"  \"--gpu-memory-utilization\": true,\n"}
+,{"stream_name":"stdout","time":2129.224738094,"data":"  \"--max-model-len\": true,\n"}
+,{"stream_name":"stdout","time":2129.224745474,"data":"  \"--served-model-name\": true\n"}
+,{"stream_name":"stdout","time":2129.224763624,"data":" },\n"}
+,{"stream_name":"stdout","time":2129.22476745,"data":" \"smoke\": [\n"}
+,{"stream_name":"stdout","time":2129.224771252,"data":"  {\n"}
+,{"stream_name":"stdout","time":2129.224775046,"data":"   \"id\": \"smoke-prefix-cache\",\n"}
+,{"stream_name":"stdout","time":2129.224779161,"data":"   \"ok\": true,\n"}
+,{"stream_name":"stdout","time":2129.224782426,"data":"   \"stage\": \"request\",\n"}
+,{"stream_name":"stdout","time":2129.22478592,"data":"   \"error\": null,\n"}
+,{"stream_name":"stdout","time":2129.224789094,"data":"   \"output_tokens\": 32,\n"}
+,{"stream_name":"stdout","time":2129.22479244,"data":"   \"startup_s\": 111.59672473700016,\n"}
+,{"stream_name":"stdout","time":2129.224795756,"data":"   \"total_s\": 113.24957622800002,\n"}
+,{"stream_name":"stdout","time":2129.224800702,"data":"   \"log_tail\": \"(APIServer pid=730) INFO 12-15 10:13:51 [launcher.py:197] Route: /v1/chat/completions/render, Methods: POST\\n(APIServer pid=730) INFO 12-15 10:13:51 [launcher.py:197] Route: /v1/messages/render, Methods: POST\\n(APIServer pid=730) INFO 12-15 10:13:51 [launcher.py:197] Route: /v1/completions/render, Methods: POST\\n(APIServer pid=730) INFO 12-15 10:13:51 [launcher.py:197] Route: /v1/responses/render, Methods: POST\\n(APIServer pid=730) INFO 12-15 10:13:51 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST\\n(APIServer pid=730) INFO 12-15 10:13:51 [launcher.py:197] Route: /v1/completions/derender, Methods: POST\\n(APIServer pid=730) INFO 12-15 10:13:51 [launcher.py:197] Route: /inference/v1/generate, Methods: POST\\n(APIServer pid=730) INFO 12-15 10:13:51 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST\\nINFO:     Started server process [730]\\nINFO:     Waiting for application startup.\\nINFO:     Application startup complete.\\nINFO:     127.0.0.1:46184 - \\\"GET /health HTTP/1.1\\\" 200 OK\\nINFO:     127.0.0.1:46192 - \\\"GET /v1/models HTTP/1.1\\\" 200 OK\\nINFO:     127.0.0.1:46206 - \\\"POST /v1/chat/completions HTTP/1.1\\\" 200 OK\\n(EngineCore pid=765) WARNING 12-15 10:13:53 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.\"\n"}
+,{"stream_name":"stdout","time":2129.224830729,"data":"  },\n"}
+,{"stream_name":"stdout","time":2129.224834266,"data":"  {\n"}
+,{"stream_name":"stdout","time":2129.224837403,"data":"   \"id\": \"smoke-awq\",\n"}
+,{"stream_name":"stdout","time":2129.224840781,"data":"   \"ok\": true,\n"}
+,{"stream_name":"stdout","time":2129.224843964,"data":"   \"stage\": \"request\",\n"}
+,{"stream_name":"stdout","time":2129.224847247,"data":"   \"error\": null,\n"}
+,{"stream_name":"stdout","time":2129.224850461,"data":"   \"output_tokens\": 32,\n"}
+,{"stream_name":"stdout","time":2129.224853818,"data":"   \"startup_s\": 169.22727341299992,\n"}
+,{"stream_name":"stdout","time":2129.224857116,"data":"   \"total_s\": 171.15953776499987,\n"}
+,{"stream_name":"stdout","time":2129.224860588,"data":"   \"log_tail\": \"(APIServer pid=917) INFO 12-15 10:16:43 [launcher.py:197] Route: /v1/chat/completions/render, Methods: POST\\n(APIServer pid=917) INFO 12-15 10:16:43 [launcher.py:197] Route: /v1/messages/render, Methods: POST\\n(APIServer pid=917) INFO 12-15 10:16:43 [launcher.py:197] Route: /v1/completions/render, Methods: POST\\n(APIServer pid=917) INFO 12-15 10:16:43 [launcher.py:197] Route: /v1/responses/render, Methods: POST\\n(APIServer pid=917) INFO 12-15 10:16:43 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST\\n(APIServer pid=917) INFO 12-15 10:16:43 [launcher.py:197] Route: /v1/completions/derender, Methods: POST\\n(APIServer pid=917) INFO 12-15 10:16:43 [launcher.py:197] Route: /inference/v1/generate, Methods: POST\\n(APIServer pid=917) INFO 12-15 10:16:43 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST\\nINFO:     Started server process [917]\\nINFO:     Waiting for application startup.\\nINFO:     Application startup complete.\\nINFO:     127.0.0.1:38868 - \\\"GET /health HTTP/1.1\\\" 200 OK\\nINFO:     127.0.0.1:38882 - \\\"GET /v1/models HTTP/1.1\\\" 200 OK\\nINFO:     127.0.0.1:38898 - \\\"POST /v1/chat/completions HTTP/1.1\\\" 200 OK\\n(EngineCore pid=972) WARNING 12-15 10:16:45 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.\"\n"}
+,{"stream_name":"stdout","time":2129.224868782,"data":"  },\n"}
+,{"stream_name":"stdout","time":2129.224872042,"data":"  {\n"}
+,{"stream_name":"stdout","time":2129.224880676,"data":"   \"id\": \"smoke-gptq\",\n"}
+,{"stream_name":"stdout","time":2129.224883924,"data":"   \"ok\": true,\n"}
+,{"stream_name":"stdout","time":2129.224899904,"data":"   \"stage\": \"request\",\n"}
+,{"stream_name":"stdout","time":2129.224904063,"data":"   \"error\": null,\n"}
+,{"stream_name":"stdout","time":2129.224907848,"data":"   \"output_tokens\": 32,\n"}
+,{"stream_name":"stdout","time":2129.224911863,"data":"   \"startup_s\": 174.55809110200016,\n"}
+,{"stream_name":"stdout","time":2129.224915748,"data":"   \"total_s\": 176.51408345500022,\n"}
+,{"stream_name":"stdout","time":2129.224919718,"data":"   \"log_tail\": \"(APIServer pid=1159) INFO 12-15 10:19:41 [launcher.py:197] Route: /v1/chat/completions/render, Methods: POST\\n(APIServer pid=1159) INFO 12-15 10:19:41 [launcher.py:197] Route: /v1/messages/render, Methods: POST\\n(APIServer pid=1159) INFO 12-15 10:19:41 [launcher.py:197] Route: /v1/completions/render, Methods: POST\\n(APIServer pid=1159) INFO 12-15 10:19:41 [launcher.py:197] Route: /v1/responses/render, Methods: POST\\n(APIServer pid=1159) INFO 12-15 10:19:41 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST\\n(APIServer pid=1159) INFO 12-15 10:19:41 [launcher.py:197] Route: /v1/completions/derender, Methods: POST\\n(APIServer pid=1159) INFO 12-15 10:19:41 [launcher.py:197] Route: /inference/v1/generate, Methods: POST\\n(APIServer pid=1159) INFO 12-15 10:19:41 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST\\nINFO:     Started server process [1159]\\nINFO:     Waiting for application startup.\\nINFO:     Application startup complete.\\nINFO:     127.0.0.1:39580 - \\\"GET /health HTTP/1.1\\\" 200 OK\\nINFO:     127.0.0.1:39586 - \\\"GET /v1/models HTTP/1.1\\\" 200 OK\\nINFO:     127.0.0.1:39596 - \\\"POST /v1/chat/completions HTTP/1.1\\\" 200 OK\\n(EngineCore pid=1215) WARNING 12-15 10:19:43 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.\"\n"}
+,{"stream_name":"stdout","time":2129.224931562,"data":"  },\n"}
+,{"stream_name":"stdout","time":2129.224934774,"data":"  {\n"}
+,{"stream_name":"stdout","time":2129.224937913,"data":"   \"id\": \"smoke-spec-awq\",\n"}
+,{"stream_name":"stdout","time":2129.224941214,"data":"   \"ok\": false,\n"}
+,{"stream_name":"stdout","time":2129.224944412,"data":"   \"stage\": \"start\",\n"}
+,{"stream_name":"stdout","time":2129.224947781,"data":"   \"error\": \"server exited with code 1, see results/pilot/compat_logs/smoke-spec-awq.log:\\n    async with build_async_engine_client(\\n               ~~~~~~~~~~~~~~~~~~~~~~~~~^\\n        args,\\n        ^^^^^\\n        client_config=client_config,\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n    ) as engine_client:\\n    ^\\n  File \\\"/usr/lib/python3.13/contextlib.py\\\", line 214, in __aenter__\\n    return await anext(self.gen)\\n           ^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/local/lib/python3.13/dist-pac\n"}
+,{"stream_name":"stdout","time":2130.865453631,"data":"note: no T4 hourly price in configs/pricing.yaml, cost columns left empty\n"}
+,{"stream_name":"stdout","time":2130.865482195,"data":"| Server | Workload | Conc. | Output tok/s | TTFT p50 (ms) | TTFT p99 (ms) | TPOT p50 (ms) | Latency p99 (s) | Cost / 1M tok (EUR) | CV tok/s |\n"}
+,{"stream_name":"stdout","time":2130.865493331,"data":"|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":2130.865496904,"data":"| qwen1.5b-fp16 | chat | 1 | 48.9 | 91.3 | 94.2 | 20.2 | 5.43 |  | 0.1 % |\n"}
+,{"stream_name":"stdout","time":2130.865517758,"data":"| qwen1.5b-fp16 | chat | 16 | 613.6 | 647.9 | 905.8 | 23.6 | 6.74 |  | 0.3 % |\n"}
+,{"stream_name":"stdout","time":2130.865522187,"data":"wrote /kaggle/working/figures/latency_throughput_chat.png\n"}
+,{"stream_name":"stdout","time":2130.865526084,"data":"quality vs cost figure skipped (needs quality scores and a price)\n"}
+,{"stream_name":"stdout","time":2130.865530595,"data":"--\u003e exit code 0 (analyze.log)\n"}
+,{"stream_name":"stderr","time":2133.77663274,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2133.776663951,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2134.055231599,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2134.055259285,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2135.09248365,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2135.175107003,"data":"[NbConvertApp] Writing 31368 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2138.17190835,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2139.390435447,"data":"[NbConvertApp] Writing 314594 bytes to __results__.html\n"}
+]

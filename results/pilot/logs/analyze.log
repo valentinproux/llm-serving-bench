@@ -1,0 +1,7 @@
+note: no T4 hourly price in configs/pricing.yaml, cost columns left empty
+| Server | Workload | Conc. | Output tok/s | TTFT p50 (ms) | TTFT p99 (ms) | TPOT p50 (ms) | Latency p99 (s) | Cost / 1M tok (EUR) | CV tok/s |
+|---|---|---|---|---|---|---|---|---|---|
+| qwen1.5b-fp16 | chat | 1 | 48.9 | 91.3 | 94.2 | 20.2 | 5.43 |  | 0.1 % |
+| qwen1.5b-fp16 | chat | 16 | 613.6 | 647.9 | 905.8 | 23.6 | 6.74 |  | 0.3 % |
+wrote /kaggle/working/figures/latency_throughput_chat.png
+quality vs cost figure skipped (needs quality scores and a price)

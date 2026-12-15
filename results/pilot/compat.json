@@ -1,0 +1,72 @@
+{
+  "versions": {
+    "vllm": "0.33.0",
+    "torch": "2.14.0",
+    "transformers": "5.20.2",
+    "cuda": "13.0",
+    "driver": "580.178.04",
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "python": "3.13.16"
+  },
+  "compute_capability": [
+    "7.5",
+    "7.5"
+  ],
+  "quant_min_capability": {
+    "awq": 75,
+    "awq_marlin": 75,
+    "gptq": 60,
+    "gptq_marlin": 60
+  },
+  "serve_flags": {
+    "--quantization": true,
+    "--speculative-config": true,
+    "--enable-prefix-caching": true,
+    "--no-enable-prefix-caching": false,
+    "--tensor-parallel-size": true,
+    "--gpu-memory-utilization": true,
+    "--max-model-len": true,
+    "--served-model-name": true
+  },
+  "smoke": [
+    {
+      "id": "smoke-prefix-cache",
+      "ok": true,
+      "stage": "request",
+      "error": null,
+      "output_tokens": 32,
+      "startup_s": 111.59672473700016,
+      "total_s": 113.24957622800002,
+      "log_tail": "(APIServer pid=730) INFO 12-15 10:13:51 [launcher.py:197] Route: /v1/chat/completions/render, Methods: POST\n(APIServer pid=730) INFO 12-15 10:13:51 [launcher.py:197] Route: /v1/messages/render, Methods: POST\n(APIServer pid=730) INFO 12-15 10:13:51 [launcher.py:197] Route: /v1/completions/render, Methods: POST\n(APIServer pid=730) INFO 12-15 10:13:51 [launcher.py:197] Route: /v1/responses/render, Methods: POST\n(APIServer pid=730) INFO 12-15 10:13:51 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST\n(APIServer pid=730) INFO 12-15 10:13:51 [launcher.py:197] Route: /v1/completions/derender, Methods: POST\n(APIServer pid=730) INFO 12-15 10:13:51 [launcher.py:197] Route: /inference/v1/generate, Methods: POST\n(APIServer pid=730) INFO 12-15 10:13:51 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST\nINFO:     Started server process [730]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     127.0.0.1:46184 - \"GET /health HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:46192 - \"GET /v1/models HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:46206 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(EngineCore pid=765) WARNING 12-15 10:13:53 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config."
+    },
+    {
+      "id": "smoke-awq",
+      "ok": true,
+      "stage": "request",
+      "error": null,
+      "output_tokens": 32,
+      "startup_s": 169.22727341299992,
+      "total_s": 171.15953776499987,
+      "log_tail": "(APIServer pid=917) INFO 12-15 10:16:43 [launcher.py:197] Route: /v1/chat/completions/render, Methods: POST\n(APIServer pid=917) INFO 12-15 10:16:43 [launcher.py:197] Route: /v1/messages/render, Methods: POST\n(APIServer pid=917) INFO 12-15 10:16:43 [launcher.py:197] Route: /v1/completions/render, Methods: POST\n(APIServer pid=917) INFO 12-15 10:16:43 [launcher.py:197] Route: /v1/responses/render, Methods: POST\n(APIServer pid=917) INFO 12-15 10:16:43 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST\n(APIServer pid=917) INFO 12-15 10:16:43 [launcher.py:197] Route: /v1/completions/derender, Methods: POST\n(APIServer pid=917) INFO 12-15 10:16:43 [launcher.py:197] Route: /inference/v1/generate, Methods: POST\n(APIServer pid=917) INFO 12-15 10:16:43 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST\nINFO:     Started server process [917]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     127.0.0.1:38868 - \"GET /health HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:38882 - \"GET /v1/models HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:38898 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(EngineCore pid=972) WARNING 12-15 10:16:45 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config."
+    },
+    {
+      "id": "smoke-gptq",
+      "ok": true,
+      "stage": "request",
+      "error": null,
+      "output_tokens": 32,
+      "startup_s": 174.55809110200016,
+      "total_s": 176.51408345500022,
+      "log_tail": "(APIServer pid=1159) INFO 12-15 10:19:41 [launcher.py:197] Route: /v1/chat/completions/render, Methods: POST\n(APIServer pid=1159) INFO 12-15 10:19:41 [launcher.py:197] Route: /v1/messages/render, Methods: POST\n(APIServer pid=1159) INFO 12-15 10:19:41 [launcher.py:197] Route: /v1/completions/render, Methods: POST\n(APIServer pid=1159) INFO 12-15 10:19:41 [launcher.py:197] Route: /v1/responses/render, Methods: POST\n(APIServer pid=1159) INFO 12-15 10:19:41 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST\n(APIServer pid=1159) INFO 12-15 10:19:41 [launcher.py:197] Route: /v1/completions/derender, Methods: POST\n(APIServer pid=1159) INFO 12-15 10:19:41 [launcher.py:197] Route: /inference/v1/generate, Methods: POST\n(APIServer pid=1159) INFO 12-15 10:19:41 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST\nINFO:     Started server process [1159]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     127.0.0.1:39580 - \"GET /health HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:39586 - \"GET /v1/models HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:39596 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(EngineCore pid=1215) WARNING 12-15 10:19:43 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config."
+    },
+    {
+      "id": "smoke-spec-awq",
+      "ok": false,
+      "stage": "start",
+      "error": "server exited with code 1, see results/pilot/compat_logs/smoke-spec-awq.log:\n    async with build_async_engine_client(\n               ~~~~~~~~~~~~~~~~~~~~~~~~~^\n        args,\n        ^^^^^\n        client_config=client_config,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ) as engine_client:\n    ^\n  File \"/usr/lib/python3.13/contextlib.py\", line 214, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 60, in build_async_engine_client\n    async with build_async_engine_client_from_engine_args(\n               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        engine_args,\n        ^^^^^^^^^^^^\n        usage_context=usage_context,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        client_config=client_config,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ) as engine:\n    ^\n  File \"/usr/lib/python3.13/contextlib.py\", line 214, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 82, in build_async_engine_client_from_engine_args\n    vllm_config = engine_args.create_engine_config(usage_context=usage_context)\n  File \"/usr/local/lib/python3.13/dist-packages/vllm/engine/arg_utils.py\", line 2635, in create_engine_config\n    speculative_config = self.create_speculative_config(\n        target_model_config=model_config,\n        target_parallel_config=parallel_config,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/vllm/engine/arg_utils.py\", line 2139, in create_speculative_config\n    return SpeculativeConfig(**self.speculative_config)\n  File \"/usr/local/lib/python3.13/dist-packages/pydantic/_internal/_dataclasses.py\", line 121, in __init__\n    s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npydantic_core._pydantic_core.ValidationError: 1 validation error for SpeculativeConfig\n  Value error, Target and draft model should have the same vocabulary size. Target model vocab_size=152064. Draft model vocab_size=151936. Using models with different tokenizers can cause out-of-bounds errors during speculative decoding. [type=value_error, input_value=ArgsKwargs((), {'model': ...very_timeout_sec=120))}), input_type=ArgsKwargs]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    }
+  ]
+}

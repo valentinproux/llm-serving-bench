@@ -1,0 +1,92 @@
+
+=== 2026-12-15 10:19:44 vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --host 127.0.0.1 --port 8001 --served-model-name smoke-spec-awq --dtype half --tensor-parallel-size 1 --max-model-len 2048 --gpu-memory-utilization 0.9 --seed 0 --no-enable-prefix-caching --quantization awq --speculative-config {"model": "Qwen/Qwen2.5-0.5B-Instruct", "num_speculative_tokens": 4}
+W1215 10:19:49.259000 1410 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1215 10:19:49.260000 1410 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1215 10:19:49.261000 1410 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(APIServer pid=1410) INFO 12-15 10:20:01 [startup.py:38] 
+(APIServer pid=1410) INFO 12-15 10:20:01 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=1410) INFO 12-15 10:20:01 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.33.0
+(APIServer pid=1410) INFO 12-15 10:20:01 [startup.py:38]   █▄█▀ █     █     █     █  model   Qwen/Qwen2.5-7B-Instruct-AWQ
+(APIServer pid=1410) INFO 12-15 10:20:01 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=1410) INFO 12-15 10:20:01 [startup.py:38] 
+(APIServer pid=1410) INFO 12-15 10:20:01 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen2.5-7B-Instruct-AWQ', 'host': '127.0.0.1', 'port': 8001, 'model': 'Qwen/Qwen2.5-7B-Instruct-AWQ', 'dtype': 'half', 'max_model_len': 2048, 'quantization': 'awq', 'served_model_name': ['smoke-spec-awq'], 'gpu_memory_utilization': 0.9, 'enable_prefix_caching': False, 'speculative_config': {'model': 'Qwen/Qwen2.5-0.5B-Instruct', 'num_speculative_tokens': 4}}
+(APIServer pid=1410) INFO 12-15 10:20:02 [model.py:744] Resolved architecture: Qwen2ForCausalLM
+(APIServer pid=1410) INFO 12-15 10:20:02 [model.py:2170] Using max model len 2048
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(APIServer pid=1410) INFO 12-15 10:20:05 [model.py:744] Resolved architecture: Qwen2ForCausalLM
+(APIServer pid=1410) WARNING 12-15 10:20:05 [model.py:2516] Casting torch.bfloat16 to torch.float16.
+(APIServer pid=1410) INFO 12-15 10:20:05 [model.py:2170] Using max model len 32768
+(APIServer pid=1410) INFO 12-15 10:20:05 [speculative.py:1799] Overriding draft model max model len from 32768 to 2048
+Traceback (most recent call last):
+  File "/usr/local/bin/vllm", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/vllm/entrypoints/cli/main.py", line 117, in main
+    args.dispatch_function(args)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/vllm/entrypoints/cli/serve.py", line 156, in cmd
+    uvloop.run(run_server(args))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/uvloop/__init__.py", line 96, in run
+    return __asyncio.run(
+           ~~~~~~~~~~~~~^
+        wrapper(),
+        ^^^^^^^^^^
+    ...<2 lines>...
+        **run_kwargs
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+  File "/usr/local/lib/python3.13/dist-packages/uvloop/__init__.py", line 48, in wrapper
+    return await main
+           ^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 176, in run_server
+    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 190, in run_server_worker
+    async with build_async_engine_client(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        args,
+        ^^^^^
+        client_config=client_config,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as engine_client:
+    ^
+  File "/usr/lib/python3.13/contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 60, in build_async_engine_client
+    async with build_async_engine_client_from_engine_args(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        engine_args,
+        ^^^^^^^^^^^^
+        usage_context=usage_context,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        client_config=client_config,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as engine:
+    ^
+  File "/usr/lib/python3.13/contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/vllm/entrypoints/launchers/api_server/entry.py", line 82, in build_async_engine_client_from_engine_args
+    vllm_config = engine_args.create_engine_config(usage_context=usage_context)
+  File "/usr/local/lib/python3.13/dist-packages/vllm/engine/arg_utils.py", line 2635, in create_engine_config
+    speculative_config = self.create_speculative_config(
+        target_model_config=model_config,
+        target_parallel_config=parallel_config,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/vllm/engine/arg_utils.py", line 2139, in create_speculative_config
+    return SpeculativeConfig(**self.speculative_config)
+  File "/usr/local/lib/python3.13/dist-packages/pydantic/_internal/_dataclasses.py", line 121, in __init__
+    s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for SpeculativeConfig
+  Value error, Target and draft model should have the same vocabulary size. Target model vocab_size=152064. Draft model vocab_size=151936. Using models with different tokenizers can cause out-of-bounds errors during speculative decoding. [type=value_error, input_value=ArgsKwargs((), {'model': ...very_timeout_sec=120))}), input_type=ArgsKwargs]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error

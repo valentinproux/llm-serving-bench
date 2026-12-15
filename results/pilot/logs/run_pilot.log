@@ -1,0 +1,9 @@
+[pilot] 6 points to measure, 0 already done -> results/pilot/results.jsonl
+== server qwen1.5b-fp16: 6 points
+   ready in 167 s
+   chat          c=1   rep=0      48.8 tok/s  TTFT p50    91.3 ms  errors 0
+   chat          c=1   rep=1      48.9 tok/s  TTFT p50    91.4 ms  errors 0
+   chat          c=1   rep=2      48.9 tok/s  TTFT p50    91.3 ms  errors 0
+   chat          c=16  rep=0     611.4 tok/s  TTFT p50   638.0 ms  errors 0
+   chat          c=16  rep=1     615.5 tok/s  TTFT p50   634.2 ms  errors 0
+   chat          c=16  rep=2     613.8 tok/s  TTFT p50   671.5 ms  errors 0
