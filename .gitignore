@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Models and caches: never in git
+*.safetensors
+*.bin
+*.gguf
+hf_cache/
+results/raw/
+
+# Secrets
+.env
+*.token
+
+# Local agent context
+CLAUDE.md
+.claude/
+
+# Dry runs on the fake server (laptop)
+results/dry_run/
+figures/dry_run/

@@ -1,0 +1,22 @@
+# Dry run on a laptop: the fake server stands in for vLLM (known timings, no GPU).
+#   uv run python -m bench.run configs/dry_run.yaml && uv run python -m bench.analyze --results results/dry_run --figures figures/dry_run --no-readme
+name: dry_run
+output: results/dry_run/results.jsonl
+repetitions: 3
+warmup_requests: 4
+min_requests: 16
+requests_per_concurrency: 2
+workloads: [chat, shared_prefix]
+concurrency: [1, 4, 16]
+port: 8123
+server_start_timeout_s: 30
+server_defaults:
+  engine: fake
+  model: none
+servers:
+  - id: fake-fast
+    fake_ttft_s: 0.01
+    fake_token_s: 0.001
+  - id: fake-slow
+    fake_ttft_s: 0.05
+    fake_token_s: 0.004

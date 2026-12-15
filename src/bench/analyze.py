@@ -1,0 +1,279 @@
+"""Tables and figures from the result files. Re-running it regenerates everything from results/.
+
+    python -m bench.analyze                  # figures in figures/, table in README.md
+    python -m bench.analyze --results results --no-readme
+
+Cost for one million generated tokens = hourly price of the GPUs / (output tokens per second * 3600) * 1e6.
+The hourly price lives in configs/pricing.yaml, with its source and the date it was read; while it is empty the
+cost columns stay empty rather than show an invented figure.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+README_START = "<!-- results:start -->"
+README_END = "<!-- results:end -->"
+METRICS = (
+    "ttft_p50_s",
+    "ttft_p99_s",
+    "tpot_p50_s",
+    "tpot_p99_s",
+    "latency_p50_s",
+    "latency_p99_s",
+    "output_tokens_per_s",
+    "requests_per_s",
+)
+CV_THRESHOLD = 0.10  # repetitions must agree within 10 % (stage 2 criterion)
+
+
+def load_rows(results_dir: Path) -> list[dict]:
+    rows = []
+    for path in sorted(results_dir.rglob("*.jsonl")):
+        if path.name.endswith(".errors.jsonl") or path.parent.name == "quality":
+            continue
+        for line in path.read_text().splitlines():
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if "key" in row and "output_tokens_per_s" in row:
+                rows.append(row)
+    # The same point fetched twice (e.g. two copies of a session's output) counts once.
+    return list({r["key"]: r for r in rows}.values())
+
+
+def load_quality(results_dir: Path) -> dict[str, dict[str, float]]:
+    """{server_id: {task: score}} from results/quality/*.jsonl (written by bench.quality)."""
+    out: dict[str, dict[str, float]] = defaultdict(dict)
+    for path in sorted((results_dir / "quality").glob("*.jsonl")):
+        for line in path.read_text().splitlines():
+            r = json.loads(line)
+            out[r["server_id"]][r["task"]] = r["score"]
+    return dict(out)
+
+
+def load_price(path: Path) -> float | None:
+    if not path.exists():
+        return None
+    price = (yaml.safe_load(path.read_text()) or {}).get("t4_hourly_eur")
+    return float(price) if price is not None else None
+
+
+def cost_per_million(tokens_per_s: float | None, num_gpus: int, gpu_hourly: float | None) -> float | None:
+    if gpu_hourly is None or not tokens_per_s:
+        return None
+    return gpu_hourly * num_gpus / (tokens_per_s * 3600) * 1e6
+
+
+def aggregate(rows: list[dict], gpu_hourly: float | None = None) -> list[dict]:
+    """One entry per (server, workload, concurrency): mean over repetitions and coefficient of variation."""
+    groups: dict[tuple, list[dict]] = defaultdict(list)
+    for r in rows:
+        groups[(r["server_id"], r["workload"], r["concurrency"])].append(r)
+    out = []
+    for (sid, wl, c), rs in sorted(groups.items()):
+        agg = {
+            "server_id": sid,
+            "workload": wl,
+            "concurrency": c,
+            "repetitions": len(rs),
+            "num_gpus": rs[0]["num_gpus"],
+            "server": rs[0]["server"],
+            "num_errors": sum(r["num_errors"] for r in rs),
+            "length_mismatches": sum(r.get("length_mismatches") or 0 for r in rs),
+        }
+        for m in METRICS:
+            vals = [r[m] for r in rs if r.get(m) is not None]
+            agg[m] = float(np.mean(vals)) if vals else None
+        tps = [r["output_tokens_per_s"] for r in rs if r.get("output_tokens_per_s")]
+        agg["tps_cv"] = float(np.std(tps) / np.mean(tps)) if len(tps) > 1 else None
+        agg["cost_per_m_tokens_eur"] = cost_per_million(agg["output_tokens_per_s"], agg["num_gpus"], gpu_hourly)
+        out.append(agg)
+    return out
+
+
+def pareto_front(points: list[tuple[float, float]]) -> list[int]:
+    """Indices of points not dominated when minimizing cost (x) and maximizing quality (y), by increasing cost."""
+    order = sorted(range(len(points)), key=lambda i: (points[i][0], -points[i][1]))
+    front, best = [], -math.inf
+    for i in order:
+        if points[i][1] > best:
+            front.append(i)
+            best = points[i][1]
+    return front
+
+
+def _fmt(x: float | None, scale: float = 1.0, digits: int = 1) -> str:
+    return "" if x is None else f"{x * scale:.{digits}f}"
+
+
+def markdown_table(aggs: list[dict]) -> str:
+    head = (
+        "| Server | Workload | Conc. | Output tok/s | TTFT p50 (ms) | TTFT p99 (ms) | TPOT p50 (ms) | "
+        "Latency p99 (s) | Cost / 1M tok (EUR) | CV tok/s |"
+    )
+    sep = "|" + "---|" * 10
+    lines = [head, sep]
+    for a in aggs:
+        lines.append(
+            f"| {a['server_id']} | {a['workload']} | {a['concurrency']} | {_fmt(a['output_tokens_per_s'])} | "
+            f"{_fmt(a['ttft_p50_s'], 1000)} | {_fmt(a['ttft_p99_s'], 1000)} | {_fmt(a['tpot_p50_s'], 1000)} | "
+            f"{_fmt(a['latency_p99_s'], 1, 2)} | {_fmt(a['cost_per_m_tokens_eur'], 1, 3)} | "
+            f"{_fmt(a['tps_cv'], 100)} % |"
+        )
+    return "\n".join(lines)
+
+
+def update_readme(readme: Path, table: str) -> bool:
+    text = readme.read_text()
+    if README_START not in text or README_END not in text:
+        return False
+    before, rest = text.split(README_START, 1)
+    _, after = rest.split(README_END, 1)
+    readme.write_text(f"{before}{README_START}\n{table}\n{README_END}{after}")
+    return True
+
+
+def plot_latency_throughput(aggs: list[dict], fig_dir: Path) -> list[Path]:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    paths = []
+    for wl in sorted({a["workload"] for a in aggs}):
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.2))
+        sub = [a for a in aggs if a["workload"] == wl]
+        for sid in sorted({a["server_id"] for a in sub}):
+            pts = sorted((a for a in sub if a["server_id"] == sid), key=lambda a: a["concurrency"])
+            x = [a["output_tokens_per_s"] for a in pts]
+            for ax, metric in ((ax1, "tpot_p50_s"), (ax2, "ttft_p50_s")):
+                y = [(a[metric] or float("nan")) * 1000 for a in pts]
+                ax.plot(x, y, marker="o", label=sid)
+                for xi, yi, a in zip(x, y, pts):
+                    ax.annotate(str(a["concurrency"]), (xi, yi), textcoords="offset points", xytext=(4, 4), fontsize=7)
+        ax1.set(xlabel="output tokens / s", ylabel="time per output token, p50 (ms)")
+        ax2.set(xlabel="output tokens / s", ylabel="time to first token, p50 (ms)", yscale="log")
+        for ax in (ax1, ax2):
+            ax.grid(alpha=0.3)
+        ax1.legend(fontsize=8)
+        fig.suptitle(f"Latency vs throughput, workload '{wl}' (labels: concurrent requests)")
+        fig.tight_layout()
+        path = fig_dir / f"latency_throughput_{wl}.png"
+        fig.savefig(path, dpi=150)
+        plt.close(fig)
+        paths.append(path)
+    return paths
+
+
+def quality_cost_points(aggs: list[dict], quality: dict[str, dict[str, float]], task: str, workload: str) -> list[dict]:
+    """For each server with a quality score: its lowest cost on `workload` (at its best concurrency)."""
+    pts = []
+    for sid, scores in quality.items():
+        if task not in scores:
+            continue
+        cands = [
+            a
+            for a in aggs
+            if a["server_id"] == sid and a["workload"] == workload and a["cost_per_m_tokens_eur"] is not None
+        ]
+        if cands:
+            best = min(cands, key=lambda a: a["cost_per_m_tokens_eur"])
+            pts.append(
+                {
+                    "server_id": sid,
+                    "cost": best["cost_per_m_tokens_eur"],
+                    "quality": scores[task],
+                    "concurrency": best["concurrency"],
+                }
+            )
+    return pts
+
+
+def plot_quality_cost(pts: list[dict], task: str, workload: str, fig_dir: Path) -> Path | None:
+    if not pts:
+        return None
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig, ax = plt.subplots(figsize=(6.5, 4.5))
+    xy = [(p["cost"], p["quality"]) for p in pts]
+    ax.scatter(*zip(*xy), zorder=3)
+    for p in pts:
+        ax.annotate(p["server_id"], (p["cost"], p["quality"]), textcoords="offset points", xytext=(5, 4), fontsize=8)
+    front = pareto_front(xy)
+    ax.step([xy[i][0] for i in front], [xy[i][1] for i in front], where="post", color="C3", label="Pareto front")
+    ax.set(
+        xscale="log",
+        xlabel=f"EUR per 1M generated tokens (workload '{workload}', best concurrency)",
+        ylabel=f"{task} score",
+    )
+    ax.grid(alpha=0.3)
+    ax.legend()
+    fig.tight_layout()
+    path = fig_dir / f"quality_vs_cost_{task}.png"
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return path
+
+
+def variability_report(aggs: list[dict]) -> list[str]:
+    bad = [a for a in aggs if a["tps_cv"] is not None and a["tps_cv"] >= CV_THRESHOLD]
+    return [f"{a['server_id']} {a['workload']} c={a['concurrency']}: CV {a['tps_cv']:.1%}" for a in bad]
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--results", default="results")
+    ap.add_argument("--figures", default="figures")
+    ap.add_argument("--pricing", default="configs/pricing.yaml")
+    ap.add_argument("--readme", default="README.md")
+    ap.add_argument("--no-readme", action="store_true")
+    ap.add_argument("--quality-task", default="gsm8k")
+    ap.add_argument("--cost-workload", default="batch")
+    args = ap.parse_args(argv)
+
+    results, fig_dir = Path(args.results), Path(args.figures)
+    fig_dir.mkdir(parents=True, exist_ok=True)
+    rows = load_rows(results)
+    if not rows:
+        print(f"no result lines under {results}/")
+        return
+    price = load_price(Path(args.pricing))
+    if price is None:
+        print(f"note: no T4 hourly price in {args.pricing}, cost columns left empty")
+    aggs = aggregate(rows, price)
+    table = markdown_table(aggs)
+    print(table)
+
+    for p in plot_latency_throughput(aggs, fig_dir):
+        print(f"wrote {p}")
+    pts = quality_cost_points(aggs, load_quality(results), args.quality_task, args.cost_workload)
+    path = plot_quality_cost(pts, args.quality_task, args.cost_workload, fig_dir)
+    print(f"wrote {path}" if path else "quality vs cost figure skipped (needs quality scores and a price)")
+
+    issues = [
+        f"{a['server_id']} {a['workload']} c={a['concurrency']}: {a['num_errors']} errors, "
+        f"{a['length_mismatches']} length mismatches"
+        for a in aggs
+        if a["num_errors"] or a["length_mismatches"]
+    ]
+    for line in variability_report(aggs) + issues:
+        print("warning:", line)
+    if not args.no_readme:
+        ok = update_readme(Path(args.readme), table)
+        print("README table updated" if ok else f"no {README_START} markers in {args.readme}, table not written")
+
+
+if __name__ == "__main__":
+    main()

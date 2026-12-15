@@ -1,0 +1,54 @@
+{
+  "seed": 0,
+  "n": 1500,
+  "tokenizer": "Qwen/Qwen2.5-1.5B-Instruct",
+  "corpus": {
+    "repo": "Salesforce/wikitext",
+    "files": [
+      "wikitext-103-raw-v1/test-00000-of-00001.parquet",
+      "wikitext-103-raw-v1/validation-00000-of-00001.parquet"
+    ]
+  },
+  "workloads": {
+    "chat": {
+      "name": "chat",
+      "input_tokens": 256,
+      "output_tokens": 256,
+      "shared_prefix_tokens": 0,
+      "description": "conversational assistant",
+      "content_tokens_min": 253,
+      "content_tokens_median": 256,
+      "content_tokens_max": 258
+    },
+    "rag": {
+      "name": "rag",
+      "input_tokens": 2000,
+      "output_tokens": 64,
+      "shared_prefix_tokens": 0,
+      "description": "question over retrieved documents",
+      "content_tokens_min": 1998,
+      "content_tokens_median": 2001,
+      "content_tokens_max": 2004
+    },
+    "batch": {
+      "name": "batch",
+      "input_tokens": 512,
+      "output_tokens": 128,
+      "shared_prefix_tokens": 0,
+      "description": "bulk offline processing",
+      "content_tokens_min": 509,
+      "content_tokens_median": 512,
+      "content_tokens_max": 514
+    },
+    "shared_prefix": {
+      "name": "shared_prefix",
+      "input_tokens": 100,
+      "output_tokens": 64,
+      "shared_prefix_tokens": 1500,
+      "description": "same long system prompt for every request (tests prefix caching)",
+      "content_tokens_min": 1598,
+      "content_tokens_median": 1600,
+      "content_tokens_max": 1602
+    }
+  }
+}

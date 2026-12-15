@@ -1,0 +1,7 @@
+# Public on-demand price of one NVIDIA T4, used for the cost per million tokens.
+# To fill in from a provider's public price page, with the link and the date it was read. Left empty on purpose:
+# no figure is used until it has been checked.
+t4_hourly_eur: null
+source_url: null
+accessed: null
+note: null

@@ -1,0 +1,17 @@
+# Stage 2: pilot session on Kaggle (one T4). Checks the whole chain and the spread between repetitions.
+name: pilot
+output: results/pilot/results.jsonl
+repetitions: 3
+warmup_requests: 8
+min_requests: 32
+requests_per_concurrency: 4
+workloads: [chat]
+concurrency: [1, 16]
+servers:
+  - id: qwen1.5b-fp16
+    model: Qwen/Qwen2.5-1.5B-Instruct
+    dtype: half
+    tensor_parallel_size: 1
+    max_model_len: 4096
+    gpu_memory_utilization: 0.90
+    enable_prefix_caching: false
