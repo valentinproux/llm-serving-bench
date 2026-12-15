@@ -1,0 +1,21 @@
+# Stage 3, session A (one T4): vLLM fp16, 1.5B and 3B, every workload and concurrency level.
+name: fp16_small
+output: results/fp16/fp16_small.jsonl
+repetitions: 3
+warmup_requests: 8
+min_requests: 32
+requests_per_concurrency: 4
+workloads: [chat, rag, batch, shared_prefix]
+concurrency: [1, 4, 16, 64]
+server_defaults:
+  engine: vllm
+  dtype: half
+  tensor_parallel_size: 1
+  max_model_len: 4096
+  gpu_memory_utilization: 0.90
+  enable_prefix_caching: false
+servers:
+  - id: qwen1.5b-fp16
+    model: Qwen/Qwen2.5-1.5B-Instruct
+  - id: qwen3b-fp16
+    model: Qwen/Qwen2.5-3B-Instruct

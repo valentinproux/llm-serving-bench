@@ -102,6 +102,15 @@ def test_too_few_prompts_is_an_error(series):
         run_series(s, log=lambda _: None)
 
 
+def test_pilot_and_dry_run_are_left_out(tmp_path):
+    row = {"key": "k", "output_tokens_per_s": 1.0}
+    (tmp_path / "a.jsonl").write_text(
+        "\n".join(json.dumps({**row, "series": s}) for s in ("pilot", "dry_run", "fp16_small", "fp16_small"))
+    )
+    assert [r["series"] for r in analyze.load_rows(tmp_path)] == ["fp16_small"]
+    assert len(analyze.load_rows(tmp_path, exclude_series=())) == 3
+
+
 def test_pareto_front():
     pts = [(1.0, 0.5), (2.0, 0.4), (3.0, 0.8), (0.5, 0.2), (3.0, 0.7)]
     assert analyze.pareto_front(pts) == [3, 0, 2]

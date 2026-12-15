@@ -1,0 +1,16 @@
+# Stage 3, session A: naive reference, transformers generate, one request at a time (bench.hf_server).
+# Serial service: total time does not depend on concurrency, so two levels are enough to show the queueing:
+# 1 (one user) and 16 (the vLLM pilot's busy point).
+name: fp16_transformers
+output: results/fp16/fp16_transformers.jsonl
+repetitions: 3
+warmup_requests: 8
+min_requests: 32
+requests_per_concurrency: 4
+workloads: [chat, rag]
+concurrency: [1, 16]
+servers:
+  - id: hf-1.5b-fp16
+    engine: transformers
+    model: Qwen/Qwen2.5-1.5B-Instruct
+    dtype: half

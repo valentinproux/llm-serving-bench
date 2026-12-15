@@ -34,7 +34,12 @@ METRICS = (
 CV_THRESHOLD = 0.10  # repetitions must agree within 10 % (stage 2 criterion)
 
 
-def load_rows(results_dir: Path) -> list[dict]:
+# Checks, not results: the pilot validated the harness and the dry run uses the fake server. The pilot measured
+# the same 1.5B configuration as stage 3 (same point keys); stage 3 measures it again in its own session.
+EXCLUDED_SERIES = ("pilot", "dry_run")
+
+
+def load_rows(results_dir: Path, exclude_series: tuple[str, ...] = EXCLUDED_SERIES) -> list[dict]:
     rows = []
     for path in sorted(results_dir.rglob("*.jsonl")):
         if path.name.endswith(".errors.jsonl") or path.parent.name == "quality":
@@ -44,10 +49,10 @@ def load_rows(results_dir: Path) -> list[dict]:
                 row = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            if "key" in row and "output_tokens_per_s" in row:
+            if "key" in row and "output_tokens_per_s" in row and row.get("series") not in exclude_series:
                 rows.append(row)
     # The same point fetched twice (e.g. two copies of a session's output) counts once.
-    return list({r["key"]: r for r in rows}.values())
+    return list({(r["series"], r["key"]): r for r in rows}.values())
 
 
 def load_quality(results_dir: Path) -> dict[str, dict[str, float]]:
@@ -235,6 +240,7 @@ def variability_report(aggs: list[dict]) -> list[str]:
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--results", default="results")
+    ap.add_argument("--exclude-series", nargs="*", default=list(EXCLUDED_SERIES), help="series to leave out")
     ap.add_argument("--figures", default="figures")
     ap.add_argument("--pricing", default="configs/pricing.yaml")
     ap.add_argument("--readme", default="README.md")
@@ -245,7 +251,7 @@ def main(argv: list[str] | None = None) -> None:
 
     results, fig_dir = Path(args.results), Path(args.figures)
     fig_dir.mkdir(parents=True, exist_ok=True)
-    rows = load_rows(results)
+    rows = load_rows(results, exclude_series=tuple(args.exclude_series))
     if not rows:
         print(f"no result lines under {results}/")
         return

@@ -1,0 +1,20 @@
+# Stage 3, session B (two T4): the 7B in fp16 (about 15 GB of weights) does not fit on one T4,
+# so it is split over both GPUs with tensor parallelism. Cost counts two GPUs.
+name: fp16_7b
+output: results/fp16/fp16_7b.jsonl
+repetitions: 3
+warmup_requests: 8
+min_requests: 32
+requests_per_concurrency: 4
+workloads: [chat, rag, batch, shared_prefix]
+concurrency: [1, 4, 16, 64]
+server_start_timeout_s: 1500
+servers:
+  - id: qwen7b-fp16-tp2
+    model: Qwen/Qwen2.5-7B-Instruct
+    engine: vllm
+    dtype: half
+    tensor_parallel_size: 2
+    max_model_len: 4096
+    gpu_memory_utilization: 0.90
+    enable_prefix_caching: false
