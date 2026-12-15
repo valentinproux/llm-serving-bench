@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from itertools import groupby
 from pathlib import Path
 
-from bench import client, sysinfo, workloads
+from bench import client, server_metrics, sysinfo, workloads
 from bench.config import Point, SeriesConfig, expand, load_series, prompts_needed
 from bench.server import Server, ServerError
 
@@ -61,10 +61,14 @@ def measure_point(series: SeriesConfig, point: Point, base_url: str, pool: list[
     model, seed = point.server.id, point.server.seed
     if warm:
         asyncio.run(client.run_load(base_url, model, warm, point.concurrency, series.request_timeout_s, seed))
+    before = server_metrics.scrape(base_url)
     results, duration = asyncio.run(
         client.run_load(base_url, model, measured, point.concurrency, series.request_timeout_s, seed)
     )
-    return client.summarize(results, duration, expected_output_tokens=measured[0]["max_tokens"])
+    summary = client.summarize(results, duration, expected_output_tokens=measured[0]["max_tokens"])
+    # Speculative decoding and prefix cache counters over the measured requests only (warmup excluded).
+    summary["server_counters"] = server_metrics.delta(before, server_metrics.scrape(base_url))
+    return summary
 
 
 def run_series(

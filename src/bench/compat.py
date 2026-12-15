@@ -18,7 +18,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from bench import client, sysinfo
+from bench import client, server_metrics, sysinfo
 from bench.config import ServerConfig
 from bench.server import Server, ServerError
 
@@ -41,14 +41,27 @@ SMOKE = (
     ),
     ServerConfig(id="smoke-awq", model="Qwen/Qwen2.5-7B-Instruct-AWQ", quantization="awq", max_model_len=2048),
     ServerConfig(id="smoke-gptq", model="Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4", quantization="gptq", max_model_len=2048),
-    # The draft (0.5B) and the target (7B) have different vocab_size in config.json (151936 vs 152064,
-    # embedding padding only, same tokenizer): this checks that vLLM accepts the pair.
+    # Pilot (2026-12-15): a 0.5B draft before the 7B is refused (vocab_size 151936 vs 152064), see
+    # docs/compatibilite.md. Replaced by ngram speculative decoding, tested on the AWQ 7B (one T4) and on the
+    # fp16 7B (two T4 in tensor parallel), the two 7B set-ups of the plan.
     ServerConfig(
-        id="smoke-spec-awq",
+        id="smoke-spec-ngram-awq",
         model="Qwen/Qwen2.5-7B-Instruct-AWQ",
         quantization="awq",
-        speculative_model="Qwen/Qwen2.5-0.5B-Instruct",
+        speculative_method="ngram",
         num_speculative_tokens=4,
+        prompt_lookup_max=4,
+        prompt_lookup_min=2,
+        max_model_len=2048,
+    ),
+    ServerConfig(
+        id="smoke-spec-ngram-tp2",
+        model="Qwen/Qwen2.5-7B-Instruct",
+        tensor_parallel_size=2,
+        speculative_method="ngram",
+        num_speculative_tokens=4,
+        prompt_lookup_max=4,
+        prompt_lookup_min=2,
         max_model_len=2048,
     ),
 )
@@ -90,15 +103,20 @@ def smoke(cfg: ServerConfig, port: int, log_dir: Path, timeout_s: float) -> dict
     except ServerError as e:
         return {"id": cfg.id, "ok": False, "stage": "start", "error": str(e)[-3000:]}
     try:
-        prompt = {"messages": [{"role": "user", "content": "Name three rivers in France."}], "max_tokens": 32}
+        # A prompt with text to repeat, so that ngram speculation has something to match.
+        text = "The Loire, the Seine, the Rhone and the Garonne are the four main rivers of France."
+        prompt = {"messages": [{"role": "user", "content": f"{text}\nRepeat this sentence twice."}], "max_tokens": 32}
+        before = server_metrics.scrape(srv.base_url)
         results, _ = asyncio.run(client.run_load(srv.base_url, cfg.id, [prompt], 1, timeout_s=120))
         r = results[0]
+        counters = server_metrics.delta(before, server_metrics.scrape(srv.base_url))
         return {
             "id": cfg.id,
             "ok": r.ok,
             "stage": "request",
             "error": r.error,
             "output_tokens": r.output_tokens,
+            "server_counters": counters,
             "startup_s": srv.startup_s,
             "total_s": time.perf_counter() - t0,
             "log_tail": srv.log_tail(15),

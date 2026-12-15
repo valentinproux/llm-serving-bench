@@ -50,3 +50,39 @@ def test_compat_smoke_reports_success_and_failure(tmp_path):
     assert ok["ok"] and ok["output_tokens"] == 32
     bad = smoke(ServerConfig(id="b", model="none", engine="fake", extra_args=("--nope",)), free_port(), tmp_path, 30)
     assert not bad["ok"] and bad["stage"] == "start"
+
+
+def test_vllm_command_ngram():
+    cfg = ServerConfig(
+        id="q",
+        model="Qwen/Qwen2.5-7B-Instruct",
+        tensor_parallel_size=2,
+        speculative_method="ngram",
+        num_speculative_tokens=4,
+        prompt_lookup_max=4,
+        prompt_lookup_min=2,
+    )
+    cmd = vllm_command(cfg, 8000)
+    spec = json.loads(cmd[cmd.index("--speculative-config") + 1])
+    assert spec == {"method": "ngram", "num_speculative_tokens": 4, "prompt_lookup_max": 4, "prompt_lookup_min": 2}
+
+
+def test_server_counters_parsing():
+    from bench.server_metrics import delta, parse_counters
+
+    text = """# HELP vllm:spec_decode_num_accepted_tokens_total accepted
+vllm:spec_decode_num_accepted_tokens_total{engine="0",model_name="q"} 30.0
+vllm:spec_decode_num_draft_tokens_total{engine="0",model_name="q"} 80.0
+vllm:prefix_cache_hits_total{engine="0"} 16.0
+vllm:prefix_cache_hits_created{engine="0"} 1.7e9
+vllm:generation_tokens_total{engine="0"} 999.0
+"""
+    c = parse_counters(text)
+    assert c == {
+        "vllm:spec_decode_num_accepted_tokens_total": 30.0,
+        "vllm:spec_decode_num_draft_tokens_total": 80.0,
+        "vllm:prefix_cache_hits_total": 16.0,
+    }
+    after = {**c, "vllm:spec_decode_num_accepted_tokens_total": 50.0}
+    assert delta(c, after)["vllm:spec_decode_num_accepted_tokens_total"] == 20.0
+    assert delta(None, after) is None

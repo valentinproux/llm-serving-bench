@@ -46,7 +46,15 @@ def vllm_command(cfg: ServerConfig, port: int) -> list[str]:
     ]
     if cfg.quantization:
         cmd += ["--quantization", cfg.quantization]
-    if cfg.speculative_model:
+    if cfg.speculative_method == "ngram":
+        spec = {
+            "method": "ngram",
+            "num_speculative_tokens": cfg.num_speculative_tokens,
+            "prompt_lookup_max": cfg.prompt_lookup_max,
+            "prompt_lookup_min": cfg.prompt_lookup_min,
+        }
+        cmd += ["--speculative-config", json.dumps(spec)]
+    elif cfg.speculative_model:
         spec = {"model": cfg.speculative_model, "num_speculative_tokens": cfg.num_speculative_tokens}
         cmd += ["--speculative-config", json.dumps(spec)]
     return cmd + list(cfg.extra_args)

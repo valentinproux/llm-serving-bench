@@ -31,6 +31,8 @@ class ServerConfig:
     gpu_memory_utilization: float = 0.90
     # Set explicitly: recent vLLM versions turn prefix caching on by default, which would bias the baseline.
     enable_prefix_caching: bool = False
+    # Speculative decoding: a draft model, or "ngram" (prompt lookup: the proposed tokens are copied from an
+    # earlier occurrence of the last n tokens in the context, no draft model).
     speculative_model: str | None = None
     num_speculative_tokens: int | None = None
     seed: int = 0
@@ -38,14 +40,32 @@ class ServerConfig:
     # Only used by the "fake" engine (tests and dry runs on a laptop).
     fake_ttft_s: float = 0.02
     fake_token_s: float = 0.002
+    # --- Fields added after the first measurements (pilot). They enter the point key only when set, so the
+    # keys of earlier results do not change. New fields must follow the same rule (default None).
+    speculative_method: str | None = None  # "ngram"; None with speculative_model means a draft model
+    prompt_lookup_max: int | None = None  # ngram: longest n-gram searched in the context
+    prompt_lookup_min: int | None = None  # ngram: shortest n-gram searched
 
     def __post_init__(self) -> None:
         if self.engine not in ENGINES:
             raise ValueError(f"unknown engine {self.engine!r}, expected one of {ENGINES}")
         if self.tensor_parallel_size < 1:
             raise ValueError("tensor_parallel_size must be >= 1")
-        if (self.speculative_model is None) != (self.num_speculative_tokens is None):
+        if self.speculative_method not in (None, "ngram"):
+            raise ValueError(f"unknown speculative_method {self.speculative_method!r}")
+        if self.speculative_method == "ngram":
+            if self.speculative_model is not None:
+                raise ValueError("ngram speculative decoding uses no draft model")
+            if None in (self.num_speculative_tokens, self.prompt_lookup_max, self.prompt_lookup_min):
+                raise ValueError("ngram needs num_speculative_tokens, prompt_lookup_max and prompt_lookup_min")
+        elif (self.speculative_model is None) != (self.num_speculative_tokens is None):
             raise ValueError("speculative_model and num_speculative_tokens go together")
+        if self.prompt_lookup_max is not None and self.speculative_method != "ngram":
+            raise ValueError("prompt_lookup_* only apply to speculative_method ngram")
+
+    @property
+    def speculative(self) -> bool:
+        return self.num_speculative_tokens is not None
 
     @property
     def num_gpus(self) -> int:
@@ -54,7 +74,13 @@ class ServerConfig:
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["extra_args"] = list(self.extra_args)
+        for f in LATE_FIELDS:
+            if d[f] is None:
+                del d[f]
         return d
+
+
+LATE_FIELDS = ("speculative_method", "prompt_lookup_max", "prompt_lookup_min")
 
 
 @dataclass(frozen=True)

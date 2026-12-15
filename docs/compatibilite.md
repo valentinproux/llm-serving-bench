@@ -17,15 +17,37 @@ The draft model (0.5B) and the 7B target declare different `vocab_size` values. 
 difference is embedding padding. Whether vLLM accepts the pair for speculative decoding is tested in the pilot
 (`smoke-spec-awq` in `bench.compat`).
 
-## vLLM on the Kaggle T4 (compute capability 7.5)
+## vLLM on the Kaggle T4 (compute capability 7.5), pilot session of 2026-12-15
 
-Filled from `results/pilot/compat.json` (pilot session): installed version, minimum compute capability declared
-for each quantization method, flags listed by `vllm serve --help=all`, and one smoke test per option.
+Environment: vLLM 0.33.0, torch 2.14.0, CUDA 13.0, driver 580.178.04, Python 3.13.16, 2 x Tesla T4.
+Source: `results/pilot/compat.json`, `results/pilot/compat_logs/`, `results/pilot/vllm_serve_help.txt`.
 
-| Option | Status |
-| --- | --- |
-| fp16 (`--dtype half`) | to check |
-| AWQ | to check |
-| GPTQ | to check |
-| Prefix caching | to check |
-| Speculative decoding, 0.5B draft before the 7B | to check |
+| Option | Min. capability declared by vLLM | Smoke test (server start + one request) | Status |
+| --- | --- | --- | --- |
+| fp16 (`--dtype half`), 1.5B | | pilot measurements | supported |
+| Prefix caching | | started in 112 s, answer OK | supported |
+| AWQ (`--quantization awq`), 7B | `awq` 75, `awq_marlin` 75 | started in 169 s, answer OK | supported |
+| GPTQ (`--quantization gptq`), 7B | `gptq` 60, `gptq_marlin` 60 | started in 175 s, answer OK | supported |
+| Speculative decoding, 0.5B draft before the 7B AWQ | | refused at start-up | **not supported, removed** |
+| Speculative decoding, ngram before the 7B (AWQ; fp16 on 2 GPUs) | | to run in the next session | to check |
+
+Speculative decoding error (vLLM 0.33.0, `SpeculativeConfig` validation):
+
+> Target and draft model should have the same vocabulary size. Target model vocab_size=152064. Draft model
+> vocab_size=151936.
+
+The two models share the tokenizer (checked: identical `tokenizer.json`, 151,665 tokens for the 0.5B, 3B and 7B);
+only the size of the embedding matrix differs. The 1.5B and 3B declare `vocab_size` 151936, like the 0.5B, so a
+0.5B draft before the 3B passes this check (not tested yet). vLLM checks `vocab_size`, so
+the 0.5B cannot draft for the 7B. Following the project rule, this pair is removed from the plan, without a
+workaround (such as editing the draft's `config.json`).
+
+Decision (2026-12-15): speculative decoding is measured with the **ngram** method (prompt lookup) before the 7B.
+No draft model: the proposed tokens are copied from an earlier occurrence of the last n tokens in the context,
+which should suit the `rag` workload (answers that quote the documents) more than `chat`. Settings for the smoke
+tests: 4 speculative tokens, n-grams of 2 to 4 tokens. The acceptance rate is read from the server's `/metrics`
+counters (`server_counters` in each result line).
+
+Flags: `vllm serve --help=all` documents `--enable-prefix-caching, --disable-prefix-caching`. The harness passes
+`--no-enable-prefix-caching`, which is not listed but is accepted: the server log shows
+`enable_prefix_caching=False`.

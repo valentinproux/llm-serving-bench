@@ -43,3 +43,28 @@ def test_invalid_server_configs():
         ServerConfig(id="x", model="m", engine="tgi")
     with pytest.raises(ValueError):
         ServerConfig(id="x", model="m", speculative_model="draft")
+
+
+def test_ngram_config_validation():
+    ok = ServerConfig(
+        id="x",
+        model="m",
+        speculative_method="ngram",
+        num_speculative_tokens=4,
+        prompt_lookup_max=4,
+        prompt_lookup_min=2,
+    )
+    assert ok.speculative
+    with pytest.raises(ValueError):
+        ServerConfig(id="x", model="m", speculative_method="ngram", num_speculative_tokens=4)
+    with pytest.raises(ValueError):
+        ServerConfig(id="x", model="m", prompt_lookup_max=4)
+
+
+def test_pilot_keys_unchanged_by_later_fields():
+    # The pilot results were written before speculative_method existed: their keys must still match.
+    import json
+    from pathlib import Path
+
+    rows = [json.loads(x) for x in Path("results/pilot/results.jsonl").read_text().splitlines()]
+    assert {r["key"] for r in rows} == {p.key for p in expand(load_series("configs/pilot.yaml"))}
