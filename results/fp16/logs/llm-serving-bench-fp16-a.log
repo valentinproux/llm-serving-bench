@@ -1,0 +1,137 @@
+[{"stream_name":"stderr","time":7.065436084,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.065484266,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.911372529,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.911399536,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.911407406,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.911410113,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.501910923,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.501941008,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.501946427,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.501950884,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.648691286,"data":"Tue Dec 15 11:44:55 2026       \r\n"}
+,{"stream_name":"stdout","time":9.64871958,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":9.648724352,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\r\n"}
+,{"stream_name":"stdout","time":9.648734772,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":9.648737612,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\r\n"}
+,{"stream_name":"stdout","time":9.648740453,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\r\n"}
+,{"stream_name":"stdout","time":9.648742992,"data":"|                                         |                        |               MIG M. |\r\n"}
+,{"stream_name":"stdout","time":9.648745594,"data":"|=========================================+========================+======================|\r\n"}
+,{"stream_name":"stdout","time":9.699152831,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":9.699176964,"data":"| N/A   58C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":9.699182855,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":9.699200241,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":9.699204712,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":9.699209174,"data":"| N/A   55C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":9.699212955,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":9.699231022,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":9.699235091,"data":"\r\n"}
+,{"stream_name":"stdout","time":9.699238685,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":9.699242252,"data":"| Processes:                                                                              |\r\n"}
+,{"stream_name":"stdout","time":9.699245909,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\r\n"}
+,{"stream_name":"stdout","time":9.699249747,"data":"|        ID   ID                                                               Usage      |\r\n"}
+,{"stream_name":"stdout","time":9.699253042,"data":"|=========================================================================================|\r\n"}
+,{"stream_name":"stdout","time":9.699256553,"data":"|  No running processes found                                                             |\r\n"}
+,{"stream_name":"stdout","time":9.699276366,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stderr","time":10.122472024,"data":"Cloning into '/tmp/llm-serving-bench'...\n"}
+,{"stream_name":"stderr","time":10.324543532,"data":"Cloning into '/tmp/llm-serving-bench'...\n"}
+,{"stream_name":"stderr","time":10.324569635,"data":"\n"}
+,{"stream_name":"stderr","time":10.324574486,"data":"Cloning into '/tmp/llm-serving-bench'...\n"}
+,{"stream_name":"stdout","time":10.955759528,"data":"1339d379fdb5ac77e052986cc0b5a69181c21115 Prépare les deux sessions Kaggle de la série fp16\n"}
+,{"stream_name":"stdout","time":10.95581782,"data":"\n"}
+,{"stream_name":"stdout","time":246.878529244,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":246.878590282,"data":"google-adk 2.7.1 requires opentelemetry-api\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-api 1.46.1 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":246.878595858,"data":"google-adk 2.7.1 requires opentelemetry-sdk\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-sdk 1.46.1 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":254.294178883,"data":"  Installing build dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":254.344767882,"data":"  Checking if build backend supports build_editable ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":254.548127491,"data":"  Getting requirements to build editable ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":256.423966138,"data":"  Installing backend dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":256.626267032,"data":"  Preparing editable metadata (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":256.778400544,"data":"  Building editable for llm-serving-bench (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":268.72993893,"data":"vllm 0.33.0 | torch 2.14.0+cu130 | cuda 13.0 | gpus 2\r\n"}
+,{"stream_name":"stdout","time":11906.233247808,"data":"   chat          c=16  rep=2     352.3 tok/s  TTFT p50  1448.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233301171,"data":"   chat          c=64  rep=0     671.6 tok/s  TTFT p50  2191.4 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233307719,"data":"   chat          c=64  rep=1     672.9 tok/s  TTFT p50  2188.4 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233329072,"data":"   chat          c=64  rep=2     672.3 tok/s  TTFT p50  2188.5 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.23333209,"data":"   rag           c=1   rep=0      18.0 tok/s  TTFT p50  1479.5 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233334649,"data":"   rag           c=1   rep=1      18.0 tok/s  TTFT p50  1477.5 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.23333709,"data":"   rag           c=1   rep=2      18.0 tok/s  TTFT p50  1477.4 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233339526,"data":"   rag           c=4   rep=0      31.2 tok/s  TTFT p50  3654.5 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233341987,"data":"   rag           c=4   rep=1      31.2 tok/s  TTFT p50  3657.0 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233344539,"data":"   rag           c=4   rep=2      31.2 tok/s  TTFT p50  3662.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233346968,"data":"   rag           c=16  rep=0      38.3 tok/s  TTFT p50  4384.9 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233349612,"data":"   rag           c=16  rep=1      38.3 tok/s  TTFT p50  4384.6 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.23335207,"data":"   rag           c=16  rep=2      38.3 tok/s  TTFT p50  4384.0 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233354423,"data":"   rag           c=64  rep=0      42.1 tok/s  TTFT p50  5852.6 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233356782,"data":"   rag           c=64  rep=1      42.1 tok/s  TTFT p50  5852.1 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233359228,"data":"   rag           c=64  rep=2      42.1 tok/s  TTFT p50  5852.6 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233361589,"data":"   batch         c=1   rep=0      23.4 tok/s  TTFT p50   245.1 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.23336396,"data":"   batch         c=1   rep=1      23.8 tok/s  TTFT p50   244.5 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233366326,"data":"   batch         c=1   rep=2      23.9 tok/s  TTFT p50   244.9 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233368688,"data":"   batch         c=4   rep=0     102.6 tok/s  TTFT p50   856.2 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233371047,"data":"   batch         c=4   rep=1     102.9 tok/s  TTFT p50   848.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233373404,"data":"   batch         c=4   rep=2     103.2 tok/s  TTFT p50   843.1 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233375757,"data":"   batch         c=16  rep=0     239.9 tok/s  TTFT p50  1872.2 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233378113,"data":"   batch         c=16  rep=1     239.8 tok/s  TTFT p50  1894.9 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233380489,"data":"   batch         c=16  rep=2     240.1 tok/s  TTFT p50  1890.2 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233382852,"data":"   batch         c=64  rep=0     366.7 tok/s  TTFT p50  2202.6 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233389591,"data":"   batch         c=64  rep=1     366.5 tok/s  TTFT p50  2201.4 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233392194,"data":"   batch         c=64  rep=2     366.5 tok/s  TTFT p50  2202.2 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233394584,"data":"   shared_prefix c=1   rep=0      20.4 tok/s  TTFT p50   994.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233397117,"data":"   shared_prefix c=1   rep=1      20.6 tok/s  TTFT p50   994.0 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.23339955,"data":"   shared_prefix c=1   rep=2      20.5 tok/s  TTFT p50   993.4 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233404592,"data":"   shared_prefix c=4   rep=0      41.7 tok/s  TTFT p50  2506.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.23340708,"data":"   shared_prefix c=4   rep=1      41.7 tok/s  TTFT p50  2507.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233409472,"data":"   shared_prefix c=4   rep=2      41.8 tok/s  TTFT p50  2496.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233411847,"data":"   shared_prefix c=16  rep=0      54.4 tok/s  TTFT p50  3793.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233414229,"data":"   shared_prefix c=16  rep=1      54.2 tok/s  TTFT p50  3819.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233416608,"data":"   shared_prefix c=16  rep=2      54.3 tok/s  TTFT p50  3798.5 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233418992,"data":"   shared_prefix c=64  rep=0      57.2 tok/s  TTFT p50  5348.6 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233421381,"data":"   shared_prefix c=64  rep=1      57.1 tok/s  TTFT p50  5364.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233423761,"data":"   shared_prefix c=64  rep=2      57.2 tok/s  TTFT p50  5358.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":11906.233426182,"data":"--\u003e exit code 0 (run_fp16_small.log)\n"}
+,{"stream_name":"stdout","time":15298.867247483,"data":"[fp16_transformers] 12 points to measure, 0 already done -\u003e results/fp16/fp16_transformers.jsonl\n"}
+,{"stream_name":"stdout","time":15298.867301759,"data":"== server hf-1.5b-fp16: 12 points\n"}
+,{"stream_name":"stdout","time":15298.867306188,"data":"   ready in 15 s\n"}
+,{"stream_name":"stdout","time":15298.867309436,"data":"   chat          c=1   rep=0      33.0 tok/s  TTFT p50    57.6 ms  errors 0\n"}
+,{"stream_name":"stdout","time":15298.867312797,"data":"   chat          c=1   rep=1      33.0 tok/s  TTFT p50    57.0 ms  errors 0\n"}
+,{"stream_name":"stdout","time":15298.867315977,"data":"   chat          c=1   rep=2      33.0 tok/s  TTFT p50    57.1 ms  errors 0\n"}
+,{"stream_name":"stdout","time":15298.867318991,"data":"   chat          c=16  rep=0      33.0 tok/s  TTFT p50 116380.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":15298.867321957,"data":"   chat          c=16  rep=1      33.0 tok/s  TTFT p50 116629.6 ms  errors 0\n"}
+,{"stream_name":"stdout","time":15298.867324895,"data":"   chat          c=16  rep=2      33.1 tok/s  TTFT p50 116162.0 ms  errors 0\n"}
+,{"stream_name":"stdout","time":15298.867327828,"data":"   rag           c=1   rep=0      28.0 tok/s  TTFT p50   374.0 ms  errors 0\n"}
+,{"stream_name":"stdout","time":15298.867330849,"data":"   rag           c=1   rep=1      28.0 tok/s  TTFT p50   374.5 ms  errors 0\n"}
+,{"stream_name":"stdout","time":15298.867334271,"data":"   rag           c=1   rep=2      28.1 tok/s  TTFT p50   373.5 ms  errors 0\n"}
+,{"stream_name":"stdout","time":15298.867349335,"data":"   rag           c=16  rep=0      28.2 tok/s  TTFT p50 34416.2 ms  errors 0\n"}
+,{"stream_name":"stdout","time":15298.867355263,"data":"   rag           c=16  rep=1      28.2 tok/s  TTFT p50 34437.6 ms  errors 0\n"}
+,{"stream_name":"stdout","time":15298.867360391,"data":"   rag           c=16  rep=2      28.2 tok/s  TTFT p50 34346.5 ms  errors 0\n"}
+,{"stream_name":"stdout","time":15298.867365744,"data":"--\u003e exit code 0 (run_fp16_transformers.log)\n"}
+,{"stream_name":"stderr","time":15299.213510033,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":15299.214397006,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":15299.214412692,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":15299.214434127,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15299.214439252,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":15299.214443185,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":15299.214446797,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15299.214450437,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":15299.214458363,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":15299.214460841,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":15299.214463212,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":15299.214465645,"data":"Exception encountered at \"In [6]\":\n"}
+,{"stream_name":"stderr","time":15299.214468225,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":15299.214470762,"data":"NameError                                 Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":15299.214473137,"data":"/tmp/ipykernel_22/237858141.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":15299.214475706,"data":"----\u003e 1 sh([sys.executable, \"-u\", \"-m\", \"bench.compat\", \"--out\", f\"results/{SESSION}/compat.json\"] + COMPAT_ONLY,\n"}
+,{"stream_name":"stderr","time":15299.214478637,"data":"      2    \"compat.log\", check_name=\"compat\")\n"}
+,{"stream_name":"stderr","time":15299.21448119,"data":"      3 print(json.dumps(json.loads((WORK / \"results\" / SESSION / \"compat.json\").read_text()), indent=1)[:6000])\n"}
+,{"stream_name":"stderr","time":15299.214483849,"data":"\n"}
+,{"stream_name":"stderr","time":15299.214486103,"data":"NameError: name 'COMPAT_ONLY' is not defined\n"}
+,{"stream_name":"stderr","time":15299.214488455,"data":"\n"}
+,{"stream_name":"stderr","time":15301.65967343,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":15301.659719605,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":15301.828223264,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":15301.828251169,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":15302.779835088,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":15302.859731102,"data":"[NbConvertApp] Writing 19866 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":15305.785358635,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":15306.384551552,"data":"[NbConvertApp] Writing 302818 bytes to __results__.html\n"}
+]

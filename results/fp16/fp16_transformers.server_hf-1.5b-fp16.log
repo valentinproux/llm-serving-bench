@@ -1,0 +1,4 @@
+
+=== 2026-12-15 15:03:14 /usr/bin/python3 -m bench.hf_server --model Qwen/Qwen2.5-1.5B-Instruct --served-model-name hf-1.5b-fp16 --port 8000 --dtype float16 --seed 0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<05:21,  1.05it/s]Loading weights:  62%|██████▏   | 209/338 [00:01<00:00, 269.05it/s]Loading weights:  96%|█████████▌| 323/338 [00:01<00:00, 269.32it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 221.90it/s]
