@@ -1,0 +1,28 @@
+# Diagnostic (session fp16_b): on the rag workload, vLLM 0.33.0 reads a 2,030-token prompt 2.5x slower than
+# transformers on a T4 (TTFT p50 930 ms vs 374 ms, Qwen2.5-1.5B, one request). vLLM picks TRITON_ATTN on
+# compute capability 7.5 (FlashAttention needs 8.0). This series checks whether the attention backend or the
+# per-step token budget (chunked prefill, 2,048 tokens by default here) explains the gap.
+name: attn_diag
+output: results/diag/attn_diag.jsonl
+repetitions: 3
+warmup_requests: 8
+min_requests: 32
+requests_per_concurrency: 4
+workloads: [rag]
+concurrency: [1, 16]
+server_defaults:
+  model: Qwen/Qwen2.5-1.5B-Instruct
+  engine: vllm
+  dtype: half
+  tensor_parallel_size: 1
+  max_model_len: 4096
+  gpu_memory_utilization: 0.90
+  enable_prefix_caching: false
+servers:
+  # Same as qwen1.5b-fp16 in fp16_small, with the backend named instead of picked: checks the baseline reproduces.
+  - id: diag-1.5b-triton
+    extra_args: [--attention-backend, TRITON_ATTN]
+  - id: diag-1.5b-flex
+    extra_args: [--attention-backend, FLEX_ATTENTION]
+  - id: diag-1.5b-triton-mnbt8192
+    extra_args: [--attention-backend, TRITON_ATTN, --max-num-batched-tokens, "8192"]
