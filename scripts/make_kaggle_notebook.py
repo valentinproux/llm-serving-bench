@@ -129,8 +129,9 @@ finally:
         )
     if compat:
         out.append(
-            code("""
-sh([sys.executable, "-u", "-m", "bench.compat", "--out", f"results/{SESSION}/compat.json"] + COMPAT_ONLY,
+            code(f"""
+COMPAT_ONLY = {["--only", *compat_only] if compat_only else []!r}
+sh([sys.executable, "-u", "-m", "bench.compat", "--out", f"results/{{SESSION}}/compat.json"] + COMPAT_ONLY,
    "compat.log", check_name="compat")
 print(json.dumps(json.loads((WORK / "results" / SESSION / "compat.json").read_text()), indent=1)[:6000])
 """)
@@ -168,9 +169,10 @@ def main() -> None:
         "nbformat_minor": 5,
     }
     (d / "notebook.ipynb").write_text(json.dumps(nb, indent=1) + "\n")
+    slug = f"llm-serving-bench-{a.session}".replace("_", "-")  # Kaggle turns "_" into "-" in the URL slug
     meta = {
-        "id": f"valentinproux/llm-serving-bench-{a.session}",
-        "title": f"llm-serving-bench-{a.session}",
+        "id": f"valentinproux/{slug}",
+        "title": slug,
         "code_file": "notebook.ipynb",
         "language": "python",
         "kernel_type": "notebook",

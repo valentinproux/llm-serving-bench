@@ -1,6 +1,6 @@
 {
-  "id": "valentinproux/llm-serving-bench-fp16_a",
-  "title": "llm-serving-bench-fp16_a",
+  "id": "valentinproux/llm-serving-bench-fp16-a",
+  "title": "llm-serving-bench-fp16-a",
   "code_file": "notebook.ipynb",
   "language": "python",
   "kernel_type": "notebook",
