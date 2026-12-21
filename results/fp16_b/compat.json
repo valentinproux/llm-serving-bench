@@ -1,0 +1,76 @@
+{
+  "versions": {
+    "vllm": "0.33.0",
+    "torch": "2.14.0",
+    "transformers": "5.20.2",
+    "cuda": "13.0",
+    "driver": "580.178.04",
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "python": "3.13.16"
+  },
+  "compute_capability": [
+    "7.5",
+    "7.5"
+  ],
+  "quant_min_capability": {
+    "awq": 75,
+    "awq_marlin": 75,
+    "gptq": 60,
+    "gptq_marlin": 60
+  },
+  "serve_flags": {
+    "--quantization": true,
+    "--speculative-config": true,
+    "--enable-prefix-caching": true,
+    "--no-enable-prefix-caching": false,
+    "--tensor-parallel-size": true,
+    "--gpu-memory-utilization": true,
+    "--max-model-len": true,
+    "--served-model-name": true
+  },
+  "smoke": [
+    {
+      "id": "smoke-spec-ngram-awq",
+      "ok": true,
+      "stage": "request",
+      "error": null,
+      "output_tokens": 32,
+      "server_counters": {
+        "vllm:external_prefix_cache_hits_total": 0.0,
+        "vllm:external_prefix_cache_queries_total": 0.0,
+        "vllm:prefix_cache_hits_total": 0.0,
+        "vllm:prefix_cache_queries_total": 0.0,
+        "vllm:spec_decode_num_accepted_tokens_per_pos_total": 25.0,
+        "vllm:spec_decode_num_accepted_tokens_total": 25.0,
+        "vllm:spec_decode_num_draft_tokens_total": 40.0,
+        "vllm:spec_decode_num_drafts_total": 10.0
+      },
+      "startup_s": 204.85693674499998,
+      "total_s": 206.28508626099938,
+      "log_tail": "(APIServer pid=1478) INFO 12-16 22:39:15 [launcher.py:197] Route: /v1/completions/render, Methods: POST\n(APIServer pid=1478) INFO 12-16 22:39:15 [launcher.py:197] Route: /v1/responses/render, Methods: POST\n(APIServer pid=1478) INFO 12-16 22:39:15 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST\n(APIServer pid=1478) INFO 12-16 22:39:15 [launcher.py:197] Route: /v1/completions/derender, Methods: POST\n(APIServer pid=1478) INFO 12-16 22:39:15 [launcher.py:197] Route: /inference/v1/generate, Methods: POST\n(APIServer pid=1478) INFO 12-16 22:39:15 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST\nINFO:     Started server process [1478]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     127.0.0.1:47118 - \"GET /health HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:47130 - \"GET /v1/models HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:47132 - \"GET /metrics HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:47148 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(EngineCore pid=1534) WARNING 12-16 22:39:17 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.\nINFO:     127.0.0.1:47156 - \"GET /metrics HTTP/1.1\" 200 OK"
+    },
+    {
+      "id": "smoke-spec-ngram-tp2",
+      "ok": true,
+      "stage": "request",
+      "error": null,
+      "output_tokens": 32,
+      "server_counters": {
+        "vllm:external_prefix_cache_hits_total": 0.0,
+        "vllm:external_prefix_cache_queries_total": 0.0,
+        "vllm:prefix_cache_hits_total": 0.0,
+        "vllm:prefix_cache_queries_total": 0.0,
+        "vllm:spec_decode_num_accepted_tokens_per_pos_total": 25.0,
+        "vllm:spec_decode_num_accepted_tokens_total": 25.0,
+        "vllm:spec_decode_num_draft_tokens_total": 40.0,
+        "vllm:spec_decode_num_drafts_total": 10.0
+      },
+      "startup_s": 236.48821883300116,
+      "total_s": 238.11667279300127,
+      "log_tail": "(APIServer pid=1784) INFO 12-16 22:43:14 [launcher.py:197] Route: /v1/completions/render, Methods: POST\n(APIServer pid=1784) INFO 12-16 22:43:14 [launcher.py:197] Route: /v1/responses/render, Methods: POST\n(APIServer pid=1784) INFO 12-16 22:43:14 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST\n(APIServer pid=1784) INFO 12-16 22:43:14 [launcher.py:197] Route: /v1/completions/derender, Methods: POST\n(APIServer pid=1784) INFO 12-16 22:43:14 [launcher.py:197] Route: /inference/v1/generate, Methods: POST\n(APIServer pid=1784) INFO 12-16 22:43:14 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST\nINFO:     Started server process [1784]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     127.0.0.1:39288 - \"GET /health HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:39304 - \"GET /v1/models HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:39306 - \"GET /metrics HTTP/1.1\" 200 OK\nINFO:     127.0.0.1:39318 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(Worker_TP0 pid=1851) WARNING 12-16 22:43:16 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.\nINFO:     127.0.0.1:39334 - \"GET /metrics HTTP/1.1\" 200 OK"
+    }
+  ]
+}

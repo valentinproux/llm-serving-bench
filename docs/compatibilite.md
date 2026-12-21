@@ -29,7 +29,8 @@ Source: `results/pilot/compat.json`, `results/pilot/compat_logs/`, `results/pilo
 | AWQ (`--quantization awq`), 7B | `awq` 75, `awq_marlin` 75 | started in 169 s, answer OK | supported |
 | GPTQ (`--quantization gptq`), 7B | `gptq` 60, `gptq_marlin` 60 | started in 175 s, answer OK | supported |
 | Speculative decoding, 0.5B draft before the 7B AWQ | | refused at start-up | **not supported, removed** |
-| Speculative decoding, ngram before the 7B (AWQ; fp16 on 2 GPUs) | | to run in the next session | to check |
+| Speculative decoding, ngram before the 7B AWQ | | started in 205 s, 25 of 40 draft tokens accepted (session `fp16_b`) | supported |
+| Speculative decoding, ngram before the 7B fp16 on 2 GPUs | | started in 236 s, 25 of 40 draft tokens accepted (session `fp16_b`) | supported |
 
 Speculative decoding error (vLLM 0.33.0, `SpeculativeConfig` validation):
 
@@ -51,3 +52,30 @@ counters (`server_counters` in each result line).
 Flags: `vllm serve --help=all` documents `--enable-prefix-caching, --disable-prefix-caching`. The harness passes
 `--no-enable-prefix-caching`, which is not listed but is accepted: the server log shows
 `enable_prefix_caching=False`.
+
+The ngram acceptance rate above comes from one prompt that asks the model to repeat a sentence: it shows that the
+option works, not what it brings on a real workload.
+
+## Attention backend on the T4 (session `fp16_b`, 2026-12-16)
+
+On compute capability 7.5, vLLM 0.33.0 offers `TRITON_ATTN` (its default choice) and `FLEX_ATTENTION`. Qwen2.5-1.5B
+fp16, `rag` workload, means of 3 repetitions (`results/diag/attn_diag.jsonl`):
+
+| Setting | Conc. | Output tok/s | TTFT p50 (ms) | TPOT p50 (ms) | Latency p99 (s) |
+| --- | --- | --- | --- | --- | --- |
+| `TRITON_ATTN` | 1 | 31.6 | 925 | 17.5 | 2.05 |
+| `FLEX_ATTENTION` | 1 | 21.6 | 828 | 33.7 | 2.99 |
+| `TRITON_ATTN`, 8,192 tokens per step | 1 | 31.0 | 948 | 17.7 | 2.09 |
+| `TRITON_ATTN` | 16 | 59.6 | 2,836 | 226.7 | 28.70 |
+| `FLEX_ATTENTION` | 16 | 31.1 | 3,405 | 471.9 | 44.57 |
+| `TRITON_ATTN`, 8,192 tokens per step | 16 | 57.9 | 8,897 | 138.8 | 21.07 |
+
+The default stays. Neither setting explains why `transformers` reads the same prompt in 374 ms: the cause is open.
+
+## Open question: one request at a time decodes slowly
+
+With a single request, the 7B on 2 GPUs starts at 28 tok/s, falls to about 12 within a minute and stays there
+(server log of `fp16_7b`, `chat`). Its TPOT p50 is 82 ms at concurrency 1 but 37 ms at concurrency 4. The 3B shows a
+smaller gap (43 ms against 31 ms). The repetitions agree with each other, so the variability check does not catch it.
+GPU clocks were not recorded, so the cause is unknown. Until it is, the concurrency 1 results of the 3B and the 7B on
+`chat` and `batch` describe this machine's behaviour, not the best the setting can do.

@@ -1,0 +1,239 @@
+[{"stream_name":"stderr","time":10.766750148,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":10.766817043,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":12.206406529,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.206435626,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.206440482,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.206449211,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.945959736,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.945987248,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.945999636,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.946003517,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.469690632,"data":"Wed Dec 16 19:02:18 2026       \r\n"}
+,{"stream_name":"stdout","time":14.469719127,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":14.469722463,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\r\n"}
+,{"stream_name":"stdout","time":14.469724856,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":14.469727239000001,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\r\n"}
+,{"stream_name":"stdout","time":14.469729616,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\r\n"}
+,{"stream_name":"stdout","time":14.469731846,"data":"|                                         |                        |               MIG M. |\r\n"}
+,{"stream_name":"stdout","time":14.46973513,"data":"|=========================================+========================+======================|\r\n"}
+,{"stream_name":"stdout","time":14.571700132,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":14.57172617,"data":"| N/A   43C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":14.571731436,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":14.571736464,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":14.571741793,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":14.571746814,"data":"| N/A   51C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":14.571751881,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":14.571769374,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":14.571774626,"data":"\r\n"}
+,{"stream_name":"stdout","time":14.571796978,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":14.571803593,"data":"| Processes:                                                                              |\r\n"}
+,{"stream_name":"stdout","time":14.571808582,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\r\n"}
+,{"stream_name":"stdout","time":14.571813789,"data":"|        ID   ID                                                               Usage      |\r\n"}
+,{"stream_name":"stdout","time":14.571818985,"data":"|=========================================================================================|\r\n"}
+,{"stream_name":"stdout","time":14.571824128,"data":"|  No running processes found                                                             |\r\n"}
+,{"stream_name":"stdout","time":14.571829474,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stderr","time":14.978208506,"data":"Cloning into '/tmp/llm-serving-bench'...\n"}
+,{"stream_name":"stderr","time":15.180555696,"data":"Cloning into '/tmp/llm-serving-bench'...\n"}
+,{"stream_name":"stderr","time":15.180579539,"data":"\n"}
+,{"stream_name":"stderr","time":15.180583577,"data":"Cloning into '/tmp/llm-serving-bench'...\n"}
+,{"stream_name":"stdout","time":16.399952152,"data":"016de828620620e8510526c10bc47658ff7897e7 Ajoute un diagnostic du préremplissage lent sur T4\n"}
+,{"stream_name":"stdout","time":16.399980304,"data":"\n"}
+,{"stream_name":"stdout","time":676.966896514,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":676.966957184,"data":"google-adk 2.7.1 requires opentelemetry-api\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-api 1.46.1 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":676.966964786,"data":"google-adk 2.7.1 requires opentelemetry-sdk\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-sdk 1.46.1 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":681.075040551,"data":"  Installing build dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":681.175835957,"data":"  Checking if build backend supports build_editable ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":681.328339435,"data":"  Getting requirements to build editable ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":683.151295295,"data":"  Installing backend dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":683.354203103,"data":"  Preparing editable metadata (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":683.455598345,"data":"  Building editable for llm-serving-bench (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":701.139896887,"data":"vllm 0.33.0 | torch 2.14.0+cu130 | cuda 13.0 | gpus 2\r\n"}
+,{"stream_name":"stdout","time":2869.659019146,"data":"[attn_diag] 18 points to measure, 0 already done -\u003e results/diag/attn_diag.jsonl\n"}
+,{"stream_name":"stdout","time":2869.659066597,"data":"== server diag-1.5b-triton: 6 points\n"}
+,{"stream_name":"stdout","time":2869.659073234,"data":"   ready in 165 s\n"}
+,{"stream_name":"stdout","time":2869.659077754,"data":"   rag           c=1   rep=0      32.6 tok/s  TTFT p50   887.8 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.659091282,"data":"   rag           c=1   rep=1      31.0 tok/s  TTFT p50   945.9 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.659095303,"data":"   rag           c=1   rep=2      31.1 tok/s  TTFT p50   942.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.659098832,"data":"   rag           c=16  rep=0      59.6 tok/s  TTFT p50  2837.5 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.659102262,"data":"   rag           c=16  rep=1      59.6 tok/s  TTFT p50  2838.1 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.659106139,"data":"   rag           c=16  rep=2      59.6 tok/s  TTFT p50  2833.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.659109831,"data":"== server diag-1.5b-flex: 6 points\n"}
+,{"stream_name":"stdout","time":2869.659112914,"data":"   ready in 115 s\n"}
+,{"stream_name":"stdout","time":2869.659116225,"data":"   rag           c=1   rep=0      21.6 tok/s  TTFT p50   826.9 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.659120125,"data":"   rag           c=1   rep=1      21.7 tok/s  TTFT p50   828.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.659123974,"data":"   rag           c=1   rep=2      21.7 tok/s  TTFT p50   829.5 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.659127371,"data":"   rag           c=16  rep=0      31.1 tok/s  TTFT p50  3404.6 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.659130756,"data":"   rag           c=16  rep=1      31.0 tok/s  TTFT p50  3408.0 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.65913414,"data":"   rag           c=16  rep=2      31.1 tok/s  TTFT p50  3403.2 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.659137566,"data":"== server diag-1.5b-triton-mnbt8192: 6 points\n"}
+,{"stream_name":"stdout","time":2869.659141619,"data":"   ready in 108 s\n"}
+,{"stream_name":"stdout","time":2869.659145094,"data":"   rag           c=1   rep=0      30.8 tok/s  TTFT p50   954.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.659148736,"data":"   rag           c=1   rep=1      31.0 tok/s  TTFT p50   947.0 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.659152786,"data":"   rag           c=1   rep=2      31.1 tok/s  TTFT p50   943.8 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.659156435,"data":"   rag           c=16  rep=0      57.8 tok/s  TTFT p50  8609.1 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.659159702,"data":"   rag           c=16  rep=1      57.9 tok/s  TTFT p50  9038.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.659163294,"data":"   rag           c=16  rep=2      57.9 tok/s  TTFT p50  9043.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2869.659166556,"data":"--\u003e exit code 0 (run_attn_diag.log)\n"}
+,{"stream_name":"stdout","time":12787.317962849,"data":"   chat          c=16  rep=2     301.4 tok/s  TTFT p50  1110.4 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.32733888,"data":"   chat          c=64  rep=0     598.5 tok/s  TTFT p50  2593.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.32735597,"data":"   chat          c=64  rep=1     599.2 tok/s  TTFT p50  2592.1 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327360864,"data":"   chat          c=64  rep=2     598.4 tok/s  TTFT p50  2582.4 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327365268,"data":"   rag           c=1   rep=0      16.0 tok/s  TTFT p50  1460.1 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327369677,"data":"   rag           c=1   rep=1      16.0 tok/s  TTFT p50  1460.8 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327374236,"data":"   rag           c=1   rep=2      16.0 tok/s  TTFT p50  1465.1 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.32737844,"data":"   rag           c=4   rep=0      30.5 tok/s  TTFT p50  2903.9 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327393558,"data":"   rag           c=4   rep=1      30.5 tok/s  TTFT p50  2903.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327398073,"data":"   rag           c=4   rep=2      30.6 tok/s  TTFT p50  2903.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327401669,"data":"   rag           c=16  rep=0      38.1 tok/s  TTFT p50  4399.4 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327404879,"data":"   rag           c=16  rep=1      38.2 tok/s  TTFT p50  4395.1 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327408258,"data":"   rag           c=16  rep=2      38.0 tok/s  TTFT p50  4428.0 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327411586,"data":"   rag           c=64  rep=0      40.1 tok/s  TTFT p50  6210.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327414918,"data":"   rag           c=64  rep=1      40.2 tok/s  TTFT p50  6213.8 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327418318,"data":"   rag           c=64  rep=2      40.1 tok/s  TTFT p50  6212.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327421599,"data":"   batch         c=1   rep=0      11.3 tok/s  TTFT p50   362.4 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327430108,"data":"   batch         c=1   rep=1      11.4 tok/s  TTFT p50   356.9 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327433468,"data":"   batch         c=1   rep=2      11.3 tok/s  TTFT p50   356.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327436862,"data":"   batch         c=4   rep=0      86.8 tok/s  TTFT p50  1126.2 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327440463,"data":"   batch         c=4   rep=1      86.9 tok/s  TTFT p50  1118.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.32744363,"data":"   batch         c=4   rep=2      87.1 tok/s  TTFT p50  1115.0 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327447157,"data":"   batch         c=16  rep=0     199.4 tok/s  TTFT p50  2298.8 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.32745038,"data":"   batch         c=16  rep=1     200.7 tok/s  TTFT p50  2358.4 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327453732,"data":"   batch         c=16  rep=2     200.4 tok/s  TTFT p50  2375.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327457039,"data":"   batch         c=64  rep=0     300.5 tok/s  TTFT p50  2994.6 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327488852,"data":"   batch         c=64  rep=1     300.9 tok/s  TTFT p50  2978.9 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327494153,"data":"   batch         c=64  rep=2     300.9 tok/s  TTFT p50  2992.2 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.32749732,"data":"   shared_prefix c=1   rep=0      16.2 tok/s  TTFT p50  1158.1 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327500665,"data":"   shared_prefix c=1   rep=1      16.4 tok/s  TTFT p50  1161.0 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327503785,"data":"   shared_prefix c=1   rep=2      16.4 tok/s  TTFT p50  1162.4 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.3275069,"data":"   shared_prefix c=4   rep=0      36.3 tok/s  TTFT p50  2313.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327510206,"data":"   shared_prefix c=4   rep=1      36.4 tok/s  TTFT p50  2312.0 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327513335,"data":"   shared_prefix c=4   rep=2      36.4 tok/s  TTFT p50  2311.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327516905,"data":"   shared_prefix c=16  rep=0      49.9 tok/s  TTFT p50  4001.6 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327520242,"data":"   shared_prefix c=16  rep=1      50.0 tok/s  TTFT p50  4018.8 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.3275295,"data":"   shared_prefix c=16  rep=2      49.9 tok/s  TTFT p50  4036.8 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327533005,"data":"   shared_prefix c=64  rep=0      55.3 tok/s  TTFT p50  5530.1 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327536679,"data":"   shared_prefix c=64  rep=1      55.3 tok/s  TTFT p50  5535.4 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327539803,"data":"   shared_prefix c=64  rep=2      55.3 tok/s  TTFT p50  5524.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":12787.327550329,"data":"--\u003e exit code 0 (run_fp16_7b.log)\n"}
+,{"stream_name":"stdout","time":13276.589866345,"data":"W1216 22:35:17.091000 1410 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead\n"}
+,{"stream_name":"stdout","time":13276.590840668,"data":"W1216 22:35:17.092000 1410 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead\n"}
+,{"stream_name":"stdout","time":13276.590857646,"data":"W1216 22:35:17.092000 1410 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead\n"}
+,{"stream_name":"stdout","time":13276.590864208,"data":"{\"id\": \"smoke-spec-ngram-awq\", \"ok\": true, \"stage\": \"request\", \"error\": null, \"output_tokens\": 32, \"server_counters\": {\"vllm:external_prefix_cache_hits_total\": 0.0, \"vllm:external_prefix_cache_queries_total\": 0.0, \"vllm:prefix_cache_hits_total\": 0.0, \"vllm:prefix_cache_queries_total\": 0.0, \"vllm:spec_decode_num_accepted_tokens_per_pos_total\": 25.0, \"vllm:spec_decode_num_accepted_tokens_total\": 25.0, \"vllm:spec_decode_num_draft_tokens_total\": 40.0, \"vllm:spec_decode_num_drafts_total\": 10.0}, \"startup_s\": 204.85693674499998, \"total_s\": 206.28508626099938}\n"}
+,{"stream_name":"stdout","time":13276.590882691,"data":"{\"id\": \"smoke-spec-ngram-tp2\", \"ok\": true, \"stage\": \"request\", \"error\": null, \"output_tokens\": 32, \"server_counters\": {\"vllm:external_prefix_cache_hits_total\": 0.0, \"vllm:external_prefix_cache_queries_total\": 0.0, \"vllm:prefix_cache_hits_total\": 0.0, \"vllm:prefix_cache_queries_total\": 0.0, \"vllm:spec_decode_num_accepted_tokens_per_pos_total\": 25.0, \"vllm:spec_decode_num_accepted_tokens_total\": 25.0, \"vllm:spec_decode_num_draft_tokens_total\": 40.0, \"vllm:spec_decode_num_drafts_total\": 10.0}, \"startup_s\": 236.48821883300116, \"total_s\": 238.11667279300127}\n"}
+,{"stream_name":"stdout","time":13276.59088953,"data":"--\u003e exit code 0 (compat.log)\n"}
+,{"stream_name":"stdout","time":13276.591137976,"data":"{\n"}
+,{"stream_name":"stdout","time":13276.591160358,"data":" \"versions\": {\n"}
+,{"stream_name":"stdout","time":13276.59116588,"data":"  \"vllm\": \"0.33.0\",\n"}
+,{"stream_name":"stdout","time":13276.591170235,"data":"  \"torch\": \"2.14.0\",\n"}
+,{"stream_name":"stdout","time":13276.591174501,"data":"  \"transformers\": \"5.20.2\",\n"}
+,{"stream_name":"stdout","time":13276.59117918,"data":"  \"cuda\": \"13.0\",\n"}
+,{"stream_name":"stdout","time":13276.591183697,"data":"  \"driver\": \"580.178.04\",\n"}
+,{"stream_name":"stdout","time":13276.591189054,"data":"  \"gpus\": [\n"}
+,{"stream_name":"stdout","time":13276.591194014,"data":"   \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":13276.591198784,"data":"   \"Tesla T4\"\n"}
+,{"stream_name":"stdout","time":13276.591202856,"data":"  ],\n"}
+,{"stream_name":"stdout","time":13276.59120676,"data":"  \"python\": \"3.13.16\"\n"}
+,{"stream_name":"stdout","time":13276.591211219,"data":" },\n"}
+,{"stream_name":"stdout","time":13276.591215099,"data":" \"compute_capability\": [\n"}
+,{"stream_name":"stdout","time":13276.591219242,"data":"  \"7.5\",\n"}
+,{"stream_name":"stdout","time":13276.59123312,"data":"  \"7.5\"\n"}
+,{"stream_name":"stdout","time":13276.591236424,"data":" ],\n"}
+,{"stream_name":"stdout","time":13276.591239562,"data":" \"quant_min_capability\": {\n"}
+,{"stream_name":"stdout","time":13276.591242807,"data":"  \"awq\": 75,\n"}
+,{"stream_name":"stdout","time":13276.591247517,"data":"  \"awq_marlin\": 75,\n"}
+,{"stream_name":"stdout","time":13276.591254788,"data":"  \"gptq\": 60,\n"}
+,{"stream_name":"stdout","time":13276.591256941,"data":"  \"gptq_marlin\": 60\n"}
+,{"stream_name":"stdout","time":13276.591259182,"data":" },\n"}
+,{"stream_name":"stdout","time":13276.591261703,"data":" \"serve_flags\": {\n"}
+,{"stream_name":"stdout","time":13276.591279793,"data":"  \"--quantization\": true,\n"}
+,{"stream_name":"stdout","time":13276.591283822,"data":"  \"--speculative-config\": true,\n"}
+,{"stream_name":"stdout","time":13276.591287915,"data":"  \"--enable-prefix-caching\": true,\n"}
+,{"stream_name":"stdout","time":13276.591291881,"data":"  \"--no-enable-prefix-caching\": false,\n"}
+,{"stream_name":"stdout","time":13276.59129586,"data":"  \"--tensor-parallel-size\": true,\n"}
+,{"stream_name":"stdout","time":13276.591299605,"data":"  \"--gpu-memory-utilization\": true,\n"}
+,{"stream_name":"stdout","time":13276.591302926,"data":"  \"--max-model-len\": true,\n"}
+,{"stream_name":"stdout","time":13276.591306153,"data":"  \"--served-model-name\": true\n"}
+,{"stream_name":"stdout","time":13276.591309511,"data":" },\n"}
+,{"stream_name":"stdout","time":13276.591312603,"data":" \"smoke\": [\n"}
+,{"stream_name":"stdout","time":13276.59133279,"data":"  {\n"}
+,{"stream_name":"stdout","time":13276.591336102,"data":"   \"id\": \"smoke-spec-ngram-awq\",\n"}
+,{"stream_name":"stdout","time":13276.591339604,"data":"   \"ok\": true,\n"}
+,{"stream_name":"stdout","time":13276.591342978,"data":"   \"stage\": \"request\",\n"}
+,{"stream_name":"stdout","time":13276.591346504,"data":"   \"error\": null,\n"}
+,{"stream_name":"stdout","time":13276.591349894,"data":"   \"output_tokens\": 32,\n"}
+,{"stream_name":"stdout","time":13276.591355344,"data":"   \"server_counters\": {\n"}
+,{"stream_name":"stdout","time":13276.591363315,"data":"    \"vllm:external_prefix_cache_hits_total\": 0.0,\n"}
+,{"stream_name":"stdout","time":13276.591382258,"data":"    \"vllm:external_prefix_cache_queries_total\": 0.0,\n"}
+,{"stream_name":"stdout","time":13276.591386454,"data":"    \"vllm:prefix_cache_hits_total\": 0.0,\n"}
+,{"stream_name":"stdout","time":13276.591390758,"data":"    \"vllm:prefix_cache_queries_total\": 0.0,\n"}
+,{"stream_name":"stdout","time":13276.591394587,"data":"    \"vllm:spec_decode_num_accepted_tokens_per_pos_total\": 25.0,\n"}
+,{"stream_name":"stdout","time":13276.591399004,"data":"    \"vllm:spec_decode_num_accepted_tokens_total\": 25.0,\n"}
+,{"stream_name":"stdout","time":13276.591402932,"data":"    \"vllm:spec_decode_num_draft_tokens_total\": 40.0,\n"}
+,{"stream_name":"stdout","time":13276.591406518,"data":"    \"vllm:spec_decode_num_drafts_total\": 10.0\n"}
+,{"stream_name":"stdout","time":13276.591410072,"data":"   },\n"}
+,{"stream_name":"stdout","time":13276.59141338,"data":"   \"startup_s\": 204.85693674499998,\n"}
+,{"stream_name":"stdout","time":13276.591416886,"data":"   \"total_s\": 206.28508626099938,\n"}
+,{"stream_name":"stdout","time":13276.591425009,"data":"   \"log_tail\": \"(APIServer pid=1478) INFO 12-16 22:39:15 [launcher.py:197] Route: /v1/completions/render, Methods: POST\\n(APIServer pid=1478) INFO 12-16 22:39:15 [launcher.py:197] Route: /v1/responses/render, Methods: POST\\n(APIServer pid=1478) INFO 12-16 22:39:15 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST\\n(APIServer pid=1478) INFO 12-16 22:39:15 [launcher.py:197] Route: /v1/completions/derender, Methods: POST\\n(APIServer pid=1478) INFO 12-16 22:39:15 [launcher.py:197] Route: /inference/v1/generate, Methods: POST\\n(APIServer pid=1478) INFO 12-16 22:39:15 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST\\nINFO:     Started server process [1478]\\nINFO:     Waiting for application startup.\\nINFO:     Application startup complete.\\nINFO:     127.0.0.1:47118 - \\\"GET /health HTTP/1.1\\\" 200 OK\\nINFO:     127.0.0.1:47130 - \\\"GET /v1/models HTTP/1.1\\\" 200 OK\\nINFO:     127.0.0.1:47132 - \\\"GET /metrics HTTP/1.1\\\" 200 OK\\nINFO:     127.0.0.1:47148 - \\\"POST /v1/chat/completions HTTP/1.1\\\" 200 OK\\n(EngineCore pid=1534) WARNING 12-16 22:39:17 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.\\nINFO:     127.0.0.1:47156 - \\\"GET /metrics HTTP/1.1\\\" 200 OK\"\n"}
+,{"stream_name":"stdout","time":13276.591439982,"data":"  },\n"}
+,{"stream_name":"stdout","time":13276.591443354,"data":"  {\n"}
+,{"stream_name":"stdout","time":13276.591446674,"data":"   \"id\": \"smoke-spec-ngram-tp2\",\n"}
+,{"stream_name":"stdout","time":13276.591450169,"data":"   \"ok\": true,\n"}
+,{"stream_name":"stdout","time":13276.591464893,"data":"   \"stage\": \"request\",\n"}
+,{"stream_name":"stdout","time":13276.591469838,"data":"   \"error\": null,\n"}
+,{"stream_name":"stdout","time":13276.591473011,"data":"   \"output_tokens\": 32,\n"}
+,{"stream_name":"stdout","time":13276.591477898,"data":"   \"server_counters\": {\n"}
+,{"stream_name":"stdout","time":13276.591481076,"data":"    \"vllm:external_prefix_cache_hits_total\": 0.0,\n"}
+,{"stream_name":"stdout","time":13276.591484957,"data":"    \"vllm:external_prefix_cache_queries_total\": 0.0,\n"}
+,{"stream_name":"stdout","time":13276.591495285,"data":"    \"vllm:prefix_cache_hits_total\": 0.0,\n"}
+,{"stream_name":"stdout","time":13276.59149959,"data":"    \"vllm:prefix_cache_queries_total\": 0.0,\n"}
+,{"stream_name":"stdout","time":13276.591502901,"data":"    \"vllm:spec_decode_num_accepted_tokens_per_pos_total\": 25.0,\n"}
+,{"stream_name":"stdout","time":13276.59150864,"data":"    \"vllm:spec_decode_num_accepted_tokens_total\": 25.0,\n"}
+,{"stream_name":"stdout","time":13276.591512056,"data":"    \"vllm:spec_decode_num_draft_tokens_total\": 40.0,\n"}
+,{"stream_name":"stdout","time":13276.591515388,"data":"    \"vllm:spec_decode_num_drafts_total\": 10.0\n"}
+,{"stream_name":"stdout","time":13276.591518574,"data":"   },\n"}
+,{"stream_name":"stdout","time":13276.591521396,"data":"   \"startup_s\": 236.48821883300116,\n"}
+,{"stream_name":"stdout","time":13276.591524646,"data":"   \"total_s\": 238.11667279300127,\n"}
+,{"stream_name":"stdout","time":13276.591528549,"data":"   \"log_tail\": \"(APIServer pid=1784) INFO 12-16 22:43:14 [launcher.py:197] Route: /v1/completions/render, Methods: POST\\n(APIServer pid=1784) INFO 12-16 22:43:14 [launcher.py:197] Route: /v1/responses/render, Methods: POST\\n(APIServer pid=1784) INFO 12-16 22:43:14 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST\\n(APIServer pid=1784) INFO 12-16 22:43:14 [launcher.py:197] Route: /v1/completions/derender, Methods: POST\\n(APIServer pid=1784) INFO 12-16 22:43:14 [launcher.py:197] Route: /inference/v1/generate, Methods: POST\\n(APIServer pid=1784) INFO 12-16 22:43:14 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST\\nINFO:     Started server process [1784]\\nINFO:     Waiting for application startup.\\nINFO:     Application startup complete.\\nINFO:     127.0.0.1:39288 - \\\"GET /health HTTP/1.1\\\" 200 OK\\nINFO:     127.0.0.1:39304 - \\\"GET /v1/models HTTP/1.1\\\" 200 OK\\nINFO:     127.0.0.1:39306 - \\\"GET /metrics HTTP/1.1\\\" 200 OK\\nINFO:     127.0.0.1:39318 - \\\"POST /v1/chat/completions HTTP/1.1\\\" 200 OK\\n(Worker_TP0 pid=1851) WARNING 12-16 22:43:16 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.\\nINFO:     127.0.0.1:39334 - \\\"GET /metrics HTTP/1.1\\\" 200 OK\"\n"}
+,{"stream_name":"stdout","time":13276.591540531,"data":"  }\n"}
+,{"stream_name":"stdout","time":13276.59154379,"data":" ]\n"}
+,{"stream_name":"stdout","time":13276.591546943,"data":"}\n"}
+,{"stream_name":"stdout","time":13279.491645478,"data":"note: no T4 hourly price in configs/pricing.yaml, cost columns left empty\n"}
+,{"stream_name":"stdout","time":13279.491677281,"data":"| Server | Workload | Conc. | Output tok/s | TTFT p50 (ms) | TTFT p99 (ms) | TPOT p50 (ms) | Latency p99 (s) | Cost / 1M tok (EUR) | CV tok/s |\n"}
+,{"stream_name":"stdout","time":13279.491687152,"data":"|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":13279.491690248,"data":"| diag-1.5b-flex | rag | 1 | 21.6 | 828.4 | 847.4 | 33.7 | 2.99 |  | 0.2 % |\n"}
+,{"stream_name":"stdout","time":13279.491692673,"data":"| diag-1.5b-flex | rag | 16 | 31.1 | 3405.3 | 14881.3 | 471.9 | 44.57 |  | 0.0 % |\n"}
+,{"stream_name":"stdout","time":13279.4916952,"data":"| diag-1.5b-triton | rag | 1 | 31.6 | 925.3 | 942.4 | 17.5 | 2.05 |  | 2.2 % |\n"}
+,{"stream_name":"stdout","time":13279.491697569,"data":"| diag-1.5b-triton | rag | 16 | 59.6 | 2836.3 | 14409.6 | 226.7 | 28.70 |  | 0.0 % |\n"}
+,{"stream_name":"stdout","time":13279.491699845,"data":"| diag-1.5b-triton-mnbt8192 | rag | 1 | 31.0 | 948.4 | 962.9 | 17.7 | 2.09 |  | 0.3 % |\n"}
+,{"stream_name":"stdout","time":13279.491702088,"data":"| diag-1.5b-triton-mnbt8192 | rag | 16 | 57.9 | 8897.1 | 15307.9 | 138.8 | 21.07 |  | 0.1 % |\n"}
+,{"stream_name":"stdout","time":13279.491704434,"data":"| qwen7b-fp16-tp2 | batch | 1 | 11.4 | 358.5 | 389.5 | 86.2 | 13.43 |  | 0.3 % |\n"}
+,{"stream_name":"stdout","time":13279.491706661,"data":"| qwen7b-fp16-tp2 | batch | 4 | 87.0 | 1119.8 | 1152.4 | 37.5 | 5.92 |  | 0.1 % |\n"}
+,{"stream_name":"stdout","time":13279.491708901,"data":"| qwen7b-fp16-tp2 | batch | 16 | 200.2 | 2344.3 | 4236.4 | 61.6 | 11.32 |  | 0.3 % |\n"}
+,{"stream_name":"stdout","time":13279.491711144,"data":"| qwen7b-fp16-tp2 | batch | 64 | 300.8 | 2988.5 | 16998.0 | 188.0 | 40.82 |  | 0.1 % |\n"}
+,{"stream_name":"stdout","time":13279.491713469,"data":"| qwen7b-fp16-tp2 | chat | 1 | 12.0 | 222.9 | 235.7 | 82.4 | 23.02 |  | 0.5 % |\n"}
+,{"stream_name":"stdout","time":13279.491715691,"data":"| qwen7b-fp16-tp2 | chat | 4 | 102.4 | 557.3 | 624.9 | 37.0 | 10.06 |  | 0.2 % |\n"}
+,{"stream_name":"stdout","time":13279.491718021,"data":"| qwen7b-fp16-tp2 | chat | 16 | 301.1 | 1117.1 | 2010.1 | 48.9 | 13.85 |  | 0.1 % |\n"}
+,{"stream_name":"stdout","time":13279.491720258,"data":"| qwen7b-fp16-tp2 | chat | 64 | 598.7 | 2589.4 | 8078.9 | 96.5 | 32.52 |  | 0.1 % |\n"}
+,{"stream_name":"stdout","time":13279.491722587,"data":"| qwen7b-fp16-tp2 | rag | 1 | 16.0 | 1462.0 | 1499.2 | 40.2 | 4.07 |  | 0.2 % |\n"}
+,{"stream_name":"stdout","time":13279.491724809,"data":"| qwen7b-fp16-tp2 | rag | 4 | 30.5 | 2903.6 | 5400.6 | 86.5 | 9.89 |  | 0.0 % |\n"}
+,{"stream_name":"stdout","time":13279.491727019,"data":"| qwen7b-fp16-tp2 | rag | 16 | 38.1 | 4407.5 | 22356.0 | 354.2 | 44.70 |  | 0.2 % |\n"}
+,{"stream_name":"stdout","time":13279.491729242,"data":"| qwen7b-fp16-tp2 | rag | 64 | 40.1 | 6212.1 | 93770.5 | 1512.3 | 188.93 |  | 0.0 % |\n"}
+,{"stream_name":"stdout","time":13279.491731588,"data":"| qwen7b-fp16-tp2 | shared_prefix | 1 | 16.3 | 1160.5 | 1177.2 | 43.6 | 4.01 |  | 0.5 % |\n"}
+,{"stream_name":"stdout","time":13279.49173386,"data":"| qwen7b-fp16-tp2 | shared_prefix | 4 | 36.4 | 2312.3 | 4092.6 | 75.5 | 7.93 |  | 0.1 % |\n"}
+,{"stream_name":"stdout","time":13279.491746281,"data":"| qwen7b-fp16-tp2 | shared_prefix | 16 | 49.9 | 4019.1 | 16814.5 | 254.9 | 32.29 |  | 0.1 % |\n"}
+,{"stream_name":"stdout","time":13279.491750047,"data":"| qwen7b-fp16-tp2 | shared_prefix | 64 | 55.3 | 5529.9 | 66357.4 | 1083.3 | 134.09 |  | 0.0 % |\n"}
+,{"stream_name":"stdout","time":13279.491752471,"data":"wrote /kaggle/working/figures/latency_throughput_batch.png\n"}
+,{"stream_name":"stdout","time":13279.491754685,"data":"wrote /kaggle/working/figures/latency_throughput_chat.png\n"}
+,{"stream_name":"stdout","time":13279.491756895,"data":"wrote /kaggle/working/figures/latency_throughput_rag.png\n"}
+,{"stream_name":"stdout","time":13279.491759111,"data":"wrote /kaggle/working/figures/latency_throughput_shared_prefix.png\n"}
+,{"stream_name":"stdout","time":13279.491761443,"data":"quality vs cost figure skipped (needs quality scores and a price)\n"}
+,{"stream_name":"stdout","time":13279.491763659,"data":"--\u003e exit code 0 (analyze.log)\n"}
+,{"stream_name":"stderr","time":13282.646193904,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":13282.646228681,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":13282.966993019,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":13282.967026085,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":13284.006704004,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":13284.088365051,"data":"[NbConvertApp] Writing 29523 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":13286.954346716,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":13288.053557809,"data":"[NbConvertApp] Writing 311563 bytes to __results__.html\n"}
+]

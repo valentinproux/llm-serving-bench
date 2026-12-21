@@ -1,0 +1,25 @@
+[attn_diag] 18 points to measure, 0 already done -> results/diag/attn_diag.jsonl
+== server diag-1.5b-triton: 6 points
+   ready in 165 s
+   rag           c=1   rep=0      32.6 tok/s  TTFT p50   887.8 ms  errors 0
+   rag           c=1   rep=1      31.0 tok/s  TTFT p50   945.9 ms  errors 0
+   rag           c=1   rep=2      31.1 tok/s  TTFT p50   942.3 ms  errors 0
+   rag           c=16  rep=0      59.6 tok/s  TTFT p50  2837.5 ms  errors 0
+   rag           c=16  rep=1      59.6 tok/s  TTFT p50  2838.1 ms  errors 0
+   rag           c=16  rep=2      59.6 tok/s  TTFT p50  2833.3 ms  errors 0
+== server diag-1.5b-flex: 6 points
+   ready in 115 s
+   rag           c=1   rep=0      21.6 tok/s  TTFT p50   826.9 ms  errors 0
+   rag           c=1   rep=1      21.7 tok/s  TTFT p50   828.7 ms  errors 0
+   rag           c=1   rep=2      21.7 tok/s  TTFT p50   829.5 ms  errors 0
+   rag           c=16  rep=0      31.1 tok/s  TTFT p50  3404.6 ms  errors 0
+   rag           c=16  rep=1      31.0 tok/s  TTFT p50  3408.0 ms  errors 0
+   rag           c=16  rep=2      31.1 tok/s  TTFT p50  3403.2 ms  errors 0
+== server diag-1.5b-triton-mnbt8192: 6 points
+   ready in 108 s
+   rag           c=1   rep=0      30.8 tok/s  TTFT p50   954.3 ms  errors 0
+   rag           c=1   rep=1      31.0 tok/s  TTFT p50   947.0 ms  errors 0
+   rag           c=1   rep=2      31.1 tok/s  TTFT p50   943.8 ms  errors 0
+   rag           c=16  rep=0      57.8 tok/s  TTFT p50  8609.1 ms  errors 0
+   rag           c=16  rep=1      57.9 tok/s  TTFT p50  9038.7 ms  errors 0
+   rag           c=16  rep=2      57.9 tok/s  TTFT p50  9043.7 ms  errors 0
