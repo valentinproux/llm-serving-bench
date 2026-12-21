@@ -18,6 +18,7 @@ import socket
 import sys
 import time
 from collections.abc import Callable
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from itertools import groupby
 from pathlib import Path
@@ -62,10 +63,13 @@ def measure_point(series: SeriesConfig, point: Point, base_url: str, pool: list[
     if warm:
         asyncio.run(client.run_load(base_url, model, warm, point.concurrency, series.request_timeout_s, seed))
     before = server_metrics.scrape(base_url)
+    started_at = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
     results, duration = asyncio.run(
         client.run_load(base_url, model, measured, point.concurrency, series.request_timeout_s, seed)
     )
     summary = client.summarize(results, duration, expected_output_tokens=measured[0]["max_tokens"])
+    # With duration_s, the window of the measured requests: lines a point up with the GPU log.
+    summary["started_at"] = started_at
     # Speculative decoding and prefix cache counters over the measured requests only (warmup excluded).
     summary["server_counters"] = server_metrics.delta(before, server_metrics.scrape(base_url))
     return summary
@@ -77,6 +81,12 @@ def run_series(
     log: Callable[[str], None] = print,
 ) -> int:
     """Measure every point not yet in the output file. Returns the number of points measured."""
+    gpu_csv = series.output.with_name(f"{series.output.stem}.gpu.csv")
+    with sysinfo.gpu_log(gpu_csv) if series.gpu_log else nullcontext():
+        return _run_series(series, max_hours, log)
+
+
+def _run_series(series: SeriesConfig, max_hours: float | None, log: Callable[[str], None]) -> int:
     t_start = time.monotonic()
     out = series.output
     done = done_keys(out)

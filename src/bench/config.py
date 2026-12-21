@@ -100,6 +100,8 @@ class SeriesConfig:
     port: int = 8000
     server_start_timeout_s: float = 900.0
     request_timeout_s: float = 600.0
+    # Sample GPU clocks, power and temperature every second into <output stem>.gpu.csv.
+    gpu_log: bool = False
     extra: dict[str, Any] = field(default_factory=dict)
 
     def num_requests(self, concurrency: int) -> int:

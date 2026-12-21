@@ -36,7 +36,7 @@ CV_THRESHOLD = 0.10  # repetitions must agree within 10 % (stage 2 criterion)
 
 # Checks, not results: the pilot validated the harness and the dry run uses the fake server. The pilot measured
 # the same 1.5B configuration as stage 3 (same point keys); stage 3 measures it again in its own session.
-EXCLUDED_SERIES = ("pilot", "dry_run", "attn_diag")
+EXCLUDED_SERIES = ("pilot", "dry_run", "attn_diag", "clock_diag")
 
 
 def load_rows(results_dir: Path, exclude_series: tuple[str, ...] = EXCLUDED_SERIES) -> list[dict]:

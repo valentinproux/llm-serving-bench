@@ -1,0 +1,28 @@
+# Diagnostic: with one request at a time, the 7B on two T4 falls from 28 to 12 tok/s within a minute, and its time
+# per token is worse than with four requests (82 ms vs 37 ms). This series repeats the slow and the fast cases while
+# sampling clocks, power and temperature, to check whether the GPUs lower their clocks when lightly loaded.
+# Short on purpose (few requests, 2 repetitions): it looks for a cause, its numbers do not enter the results.
+name: clock_diag
+output: results/diag/clock_diag.jsonl
+gpu_log: true
+repetitions: 2
+warmup_requests: 4
+min_requests: 8
+requests_per_concurrency: 4
+workloads: [chat, rag]
+concurrency: [1, 4]
+server_start_timeout_s: 1500
+server_defaults:
+  engine: vllm
+  dtype: half
+  max_model_len: 4096
+  gpu_memory_utilization: 0.90
+  enable_prefix_caching: false
+servers:
+  - id: clock-7b-fp16-tp2
+    model: Qwen/Qwen2.5-7B-Instruct
+    tensor_parallel_size: 2
+  # One GPU: the same effect, smaller, was seen without tensor parallelism.
+  - id: clock-3b-fp16
+    model: Qwen/Qwen2.5-3B-Instruct
+    tensor_parallel_size: 1
