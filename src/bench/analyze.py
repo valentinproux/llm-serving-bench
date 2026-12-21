@@ -51,8 +51,10 @@ def load_rows(results_dir: Path, exclude_series: tuple[str, ...] = EXCLUDED_SERI
                 continue
             if "key" in row and "output_tokens_per_s" in row and row.get("series") not in exclude_series:
                 rows.append(row)
-    # The same point fetched twice (e.g. two copies of a session's output) counts once.
-    return list({(r["series"], r["key"]): r for r in rows}.values())
+    # A point measured by several series, or fetched twice, counts once: the latest measurement wins. Stage 4 thus
+    # replaces the fp16 7B points of stage 3 by those measured in the same session as AWQ and GPTQ.
+    rows.sort(key=lambda r: r.get("timestamp") or "")
+    return list({r["key"]: r for r in rows}.values())
 
 
 def load_quality(results_dir: Path) -> dict[str, dict[str, float]]:
@@ -63,6 +65,34 @@ def load_quality(results_dir: Path) -> dict[str, dict[str, float]]:
             r = json.loads(line)
             out[r["server_id"]][r["task"]] = r["score"]
     return dict(out)
+
+
+def quality_table(results_dir: Path, reference: str = "qwen7b-fp16-tp2") -> str | None:
+    """Scores with a 95 % interval, and the difference with the reference on the same questions."""
+    answers: dict[tuple[str, str], dict[str, int]] = {}
+    for path in sorted((results_dir / "quality").glob("*.jsonl")):
+        for r in map(json.loads, path.read_text().splitlines()):
+            f = results_dir / "quality" / "answers" / f"{r['server_id']}_{r['task']}.json"
+            answers[r["task"], r["server_id"]] = json.loads(f.read_text())[r["metric"]]
+    if not answers:
+        return None
+
+    def mean_ci(values: list[int]) -> tuple[float, float]:
+        return 100 * float(np.mean(values)), 100 * 1.96 * float(np.std(values, ddof=1)) / len(values) ** 0.5
+
+    lines = [
+        f"| Task | Server | Questions | Score (%) | Difference with {reference} (points) |",
+        "|---|---|---|---|---|",
+    ]
+    for (task, sid), a in sorted(answers.items()):
+        score, ci = mean_ci(list(a.values()))
+        ref, diff = answers.get((task, reference)), ""
+        if ref and sid != reference:
+            # Paired: both servers answered the same questions, so the interval is that of the per-question gap.
+            d, dci = mean_ci([a[q] - ref[q] for q in a])
+            diff = f"{d:+.1f} ± {dci:.1f}"
+        lines.append(f"| {task} | {sid} | {len(a)} | {score:.1f} ± {ci:.1f} | {diff} |")
+    return "\n".join(lines)
 
 
 def load_price(path: Path) -> float | None:
@@ -251,6 +281,8 @@ def main(argv: list[str] | None = None) -> None:
 
     results, fig_dir = Path(args.results), Path(args.figures)
     fig_dir.mkdir(parents=True, exist_ok=True)
+    if qtable := quality_table(results):
+        print(qtable)
     rows = load_rows(results, exclude_series=tuple(args.exclude_series))
     if not rows:
         print(f"no result lines under {results}/")

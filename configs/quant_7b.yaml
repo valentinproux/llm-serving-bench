@@ -1,0 +1,33 @@
+# Stage 4, speed session: the 7B in AWQ and GPTQ 4 bits (one T4) and in fp16 (two T4), in one session.
+# The fp16 points were already measured in fp16_7b, but the speed of a T4 at low concurrency changes from one
+# machine to the next (power cap, see docs/compatibilite.md): variants are only compared within a session.
+# shared_prefix is left to stage 5, where prefix caching is measured on and off.
+name: quant_7b
+output: results/quant/quant_7b.jsonl
+gpu_log: true
+repetitions: 3
+warmup_requests: 8
+min_requests: 32
+requests_per_concurrency: 4
+workloads: [chat, rag, batch]
+concurrency: [1, 4, 16, 64]
+server_start_timeout_s: 1500
+server_defaults:
+  engine: vllm
+  dtype: half
+  max_model_len: 4096
+  gpu_memory_utilization: 0.90
+  enable_prefix_caching: false
+servers:
+  # The fp16 reference runs second: if the session is cut, at least one complete comparison remains.
+  - id: qwen7b-awq
+    model: Qwen/Qwen2.5-7B-Instruct-AWQ
+    quantization: awq
+    tensor_parallel_size: 1
+  - id: qwen7b-fp16-tp2
+    model: Qwen/Qwen2.5-7B-Instruct
+    tensor_parallel_size: 2
+  - id: qwen7b-gptq
+    model: Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4
+    quantization: gptq
+    tensor_parallel_size: 1

@@ -1,0 +1,32 @@
+# Stage 4, quality session: GSM8K and MMLU on every configuration of the quality vs cost chart (bench.quality).
+# Quality does not depend on the speed of the machine, so it runs apart from the speed series.
+# Server ids match the speed series. gpu_memory_utilization is lower than there: scoring MMLU needs the
+# log-probabilities of whole prompts, whose memory is not part of vLLM's budget.
+name: quality
+output: results/quality/quality.jsonl
+tasks: [gsm8k, mmlu]
+workloads: []
+concurrency: []
+server_start_timeout_s: 1500
+server_defaults:
+  engine: vllm
+  dtype: half
+  tensor_parallel_size: 1
+  max_model_len: 4096
+  gpu_memory_utilization: 0.70
+  enable_prefix_caching: false
+servers:
+  # Smallest first: a mistake shows up early.
+  - id: qwen1.5b-fp16
+    model: Qwen/Qwen2.5-1.5B-Instruct
+  - id: qwen7b-awq
+    model: Qwen/Qwen2.5-7B-Instruct-AWQ
+    quantization: awq
+  - id: qwen7b-gptq
+    model: Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4
+    quantization: gptq
+  - id: qwen7b-fp16-tp2
+    model: Qwen/Qwen2.5-7B-Instruct
+    tensor_parallel_size: 2
+  - id: qwen3b-fp16
+    model: Qwen/Qwen2.5-3B-Instruct

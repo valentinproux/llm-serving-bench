@@ -15,6 +15,7 @@ come next.
 | `src/bench/client.py` | async streaming client: time to first token, time per output token, throughput |
 | `src/bench/server.py` | starts and stops `vllm serve` with a given configuration |
 | `src/bench/run.py` | runs a series, one JSON line per point, resumes after an interruption |
+| `src/bench/quality.py` | GSM8K and MMLU scores of each configuration as served, with lm-evaluation-harness |
 | `src/bench/analyze.py` | tables and figures from `results/` |
 | `src/bench/fake_server.py` | OpenAI-compatible server with known timings, for tests without a GPU |
 

@@ -17,6 +17,8 @@ def test_generated_notebook_is_valid_python(tmp_path):
             "--crosscheck",
             "--compat-only",
             "smoke-awq",
+            "--quality",
+            "configs/quality.yaml",
         ],
         check=True,
         capture_output=True,
