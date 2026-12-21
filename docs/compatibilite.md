@@ -72,10 +72,27 @@ fp16, `rag` workload, means of 3 repetitions (`results/diag/attn_diag.jsonl`):
 
 The default stays. Neither setting explains why `transformers` reads the same prompt in 374 ms: the cause is open.
 
-## Open question: one request at a time decodes slowly
+## Power cap: one request at a time decodes slowly
 
-With a single request, the 7B on 2 GPUs starts at 28 tok/s, falls to about 12 within a minute and stays there
-(server log of `fp16_7b`, `chat`). Its TPOT p50 is 82 ms at concurrency 1 but 37 ms at concurrency 4. The 3B shows a
-smaller gap (43 ms against 31 ms). The repetitions agree with each other, so the variability check does not catch it.
-GPU clocks were not recorded, so the cause is unknown. Until it is, the concurrency 1 results of the 3B and the 7B on
-`chat` and `batch` describe this machine's behaviour, not the best the setting can do.
+In session `fp16_b`, a single `chat` request on the 7B (2 GPUs) started at 28 tok/s, fell to about 12 within a minute
+and stayed there: 82 ms per token, against 37 ms with four requests. The `clock_diag` session (2026-12-21) reproduced
+it while sampling the GPUs every second (`results/diag/clock_diag.gpu.csv`, `figures/clock_diag_7b_chat.png`):
+
+| Model, `chat` | Conc. | TPOT p50 (ms) | Core clock of the slowest GPU, mean (MHz) | Power (W) |
+| --- | --- | --- | --- | --- |
+| 7B, 2 GPUs | 1 | 82 | 337 | 63 |
+| 7B, 2 GPUs | 4 | 37 | 795 | 66 |
+| 3B, 1 GPU | 1 | 59 | 357 | 64 |
+| 3B, 1 GPU | 4 | 33 | 829 | 65 |
+
+- The GPUs are not idle (99 % utilization) and lightly loaded clocks are not the cause. The driver reports the
+  software power cap (`0x4`), the only slowdown reason seen in the session.
+- On the 7B, one GPU is at 500 MHz or less in 98 % of the samples, never both at once; they swap roles every 15 to
+  30 s. With tensor parallelism each step waits for the slower GPU.
+- Why one request ends up at a lower clock than four, at about the same power, is not explained by these data.
+
+Consequences for the results:
+
+- Low-concurrency figures are real for a T4 under its power cap, but they depend on the machine: the 3B gave 23.0
+  tok/s in session `fp16_a` and 16.9 in `clock_diag` (`chat`, concurrency 1). At concurrency 4 the gap is 4 %.
+- The spread between repetitions of one session does not show this. Variants must be compared within one session.

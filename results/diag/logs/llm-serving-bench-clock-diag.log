@@ -1,0 +1,96 @@
+[{"stream_name":"stderr","time":7.306664291,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.306704193,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.258339526,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.25838074,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.258384539,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.258387086,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.839332833,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.839373774,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.83937978,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.83938327,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.039681213,"data":"Mon Dec 21 12:01:57 2026       \r\n"}
+,{"stream_name":"stdout","time":10.039711663,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":10.039717685,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\r\n"}
+,{"stream_name":"stdout","time":10.039722195,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":10.039726211,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\r\n"}
+,{"stream_name":"stdout","time":10.039729642,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\r\n"}
+,{"stream_name":"stdout","time":10.039733121,"data":"|                                         |                        |               MIG M. |\r\n"}
+,{"stream_name":"stdout","time":10.039736575,"data":"|=========================================+========================+======================|\r\n"}
+,{"stream_name":"stdout","time":10.090404657,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":10.090422586,"data":"| N/A   52C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":10.090427058,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":10.090430639,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":10.090435778,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":10.09044326,"data":"| N/A   56C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":10.090445721,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":10.09047543,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":10.090479988,"data":"\r\n"}
+,{"stream_name":"stdout","time":10.09048374,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":10.090487166,"data":"| Processes:                                                                              |\r\n"}
+,{"stream_name":"stdout","time":10.090490891,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\r\n"}
+,{"stream_name":"stdout","time":10.09049488,"data":"|        ID   ID                                                               Usage      |\r\n"}
+,{"stream_name":"stdout","time":10.090498376,"data":"|=========================================================================================|\r\n"}
+,{"stream_name":"stdout","time":10.090501736,"data":"|  No running processes found                                                             |\r\n"}
+,{"stream_name":"stdout","time":10.090505215,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stderr","time":10.519061201,"data":"Cloning into '/tmp/llm-serving-bench'...\n"}
+,{"stream_name":"stderr","time":10.721076445,"data":"Cloning into '/tmp/llm-serving-bench'...\n"}
+,{"stream_name":"stderr","time":10.721099393,"data":"\n"}
+,{"stream_name":"stderr","time":10.721104546,"data":"Cloning into '/tmp/llm-serving-bench'...\n"}
+,{"stream_name":"stdout","time":11.537861482,"data":"990d08396a6d9992c9ed6f88dffb84debcbe1459 Ajoute le relevé des fréquences GPU et la session clock_diag\n"}
+,{"stream_name":"stdout","time":11.537885661,"data":"\n"}
+,{"stream_name":"stdout","time":255.596475231,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":255.596552334,"data":"google-adk 2.7.1 requires opentelemetry-api\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-api 1.46.2 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":255.596561594,"data":"google-adk 2.7.1 requires opentelemetry-sdk\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-sdk 1.46.2 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":259.395053565,"data":"  Installing build dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":259.445602181,"data":"  Checking if build backend supports build_editable ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":259.648159537,"data":"  Getting requirements to build editable ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":261.521110617,"data":"  Installing backend dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":261.7233737,"data":"  Preparing editable metadata (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":261.82459124,"data":"  Building editable for llm-serving-bench (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":277.739822328,"data":"vllm 0.33.0 | torch 2.14.0+cu130 | cuda 13.0 | gpus 2\r\n"}
+,{"stream_name":"stdout","time":2172.15019281,"data":"[clock_diag] 16 points to measure, 0 already done -\u003e results/diag/clock_diag.jsonl\n"}
+,{"stream_name":"stdout","time":2172.153023612,"data":"== server clock-7b-fp16-tp2: 8 points\n"}
+,{"stream_name":"stdout","time":2172.153043557,"data":"   ready in 291 s\n"}
+,{"stream_name":"stdout","time":2172.153048349,"data":"   chat          c=1   rep=0      12.3 tok/s  TTFT p50   195.9 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2172.153060637,"data":"   chat          c=1   rep=1      12.1 tok/s  TTFT p50   193.9 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2172.153064413,"data":"   chat          c=4   rep=0     102.1 tok/s  TTFT p50   613.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2172.153069751,"data":"   chat          c=4   rep=1     103.2 tok/s  TTFT p50   602.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2172.153077032,"data":"   rag           c=1   rep=0      14.8 tok/s  TTFT p50  1522.1 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2172.153079744,"data":"   rag           c=1   rep=1      15.3 tok/s  TTFT p50  1507.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2172.153082143,"data":"   rag           c=4   rep=0      30.2 tok/s  TTFT p50  2968.7 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2172.153084461,"data":"   rag           c=4   rep=1      29.9 tok/s  TTFT p50  3012.4 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2172.153086895,"data":"== server clock-3b-fp16: 8 points\n"}
+,{"stream_name":"stdout","time":2172.153089265,"data":"   ready in 167 s\n"}
+,{"stream_name":"stdout","time":2172.153091503,"data":"   chat          c=1   rep=0      16.7 tok/s  TTFT p50   160.0 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2172.153093907,"data":"   chat          c=1   rep=1      17.1 tok/s  TTFT p50   160.1 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2172.153096237,"data":"   chat          c=4   rep=0     115.4 tok/s  TTFT p50   491.2 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2172.153098751,"data":"   chat          c=4   rep=1     116.0 tok/s  TTFT p50   474.2 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2172.153101066,"data":"   rag           c=1   rep=0      15.5 tok/s  TTFT p50  1485.3 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2172.153103381,"data":"   rag           c=1   rep=1      15.8 tok/s  TTFT p50  1484.9 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2172.153105687,"data":"   rag           c=4   rep=0      30.9 tok/s  TTFT p50  3670.2 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2172.153108089,"data":"   rag           c=4   rep=1      30.9 tok/s  TTFT p50  3674.4 ms  errors 0\n"}
+,{"stream_name":"stdout","time":2172.153110436,"data":"--\u003e exit code 0 (run_clock_diag.log)\n"}
+,{"stream_name":"stdout","time":2174.192634301,"data":"note: no T4 hourly price in configs/pricing.yaml, cost columns left empty\n"}
+,{"stream_name":"stdout","time":2174.192667584,"data":"| Server | Workload | Conc. | Output tok/s | TTFT p50 (ms) | TTFT p99 (ms) | TPOT p50 (ms) | Latency p99 (s) | Cost / 1M tok (EUR) | CV tok/s |\n"}
+,{"stream_name":"stdout","time":2174.192672808,"data":"|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":2174.192676281,"data":"| clock-3b-fp16 | chat | 1 | 16.9 | 160.1 | 163.7 | 59.2 | 15.97 |  | 1.3 % |\n"}
+,{"stream_name":"stdout","time":2174.192679732,"data":"| clock-3b-fp16 | chat | 4 | 115.7 | 482.7 | 496.4 | 32.9 | 8.90 |  | 0.3 % |\n"}
+,{"stream_name":"stdout","time":2174.192682971,"data":"| clock-3b-fp16 | rag | 1 | 15.7 | 1485.1 | 1487.1 | 41.0 | 4.15 |  | 1.0 % |\n"}
+,{"stream_name":"stdout","time":2174.192686409,"data":"| clock-3b-fp16 | rag | 4 | 30.9 | 3672.3 | 5638.6 | 73.2 | 9.54 |  | 0.0 % |\n"}
+,{"stream_name":"stdout","time":2174.192690281,"data":"| clock-7b-fp16-tp2 | chat | 1 | 12.2 | 194.9 | 214.9 | 81.8 | 25.11 |  | 0.7 % |\n"}
+,{"stream_name":"stdout","time":2174.192694109,"data":"| clock-7b-fp16-tp2 | chat | 4 | 102.7 | 608.2 | 628.9 | 36.8 | 10.04 |  | 0.5 % |\n"}
+,{"stream_name":"stdout","time":2174.192697661,"data":"| clock-7b-fp16-tp2 | rag | 1 | 15.0 | 1514.9 | 1541.7 | 43.5 | 4.31 |  | 1.7 % |\n"}
+,{"stream_name":"stdout","time":2174.192714703,"data":"| clock-7b-fp16-tp2 | rag | 4 | 30.1 | 2990.6 | 5790.0 | 87.2 | 10.06 |  | 0.6 % |\n"}
+,{"stream_name":"stdout","time":2174.192718779,"data":"wrote /kaggle/working/figures/latency_throughput_chat.png\n"}
+,{"stream_name":"stdout","time":2174.192722276,"data":"wrote /kaggle/working/figures/latency_throughput_rag.png\n"}
+,{"stream_name":"stdout","time":2174.192725943,"data":"quality vs cost figure skipped (needs quality scores and a price)\n"}
+,{"stream_name":"stdout","time":2174.192730011,"data":"--\u003e exit code 0 (analyze.log)\n"}
+,{"stream_name":"stderr","time":2177.017486197,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2177.017531979,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2177.268413689,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2177.268439735,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2178.22519101,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2178.303385058,"data":"[NbConvertApp] Writing 15805 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2181.109374526,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2182.116384101,"data":"[NbConvertApp] Writing 297365 bytes to __results__.html\n"}
+]

@@ -1,0 +1,21 @@
+[clock_diag] 16 points to measure, 0 already done -> results/diag/clock_diag.jsonl
+== server clock-7b-fp16-tp2: 8 points
+   ready in 291 s
+   chat          c=1   rep=0      12.3 tok/s  TTFT p50   195.9 ms  errors 0
+   chat          c=1   rep=1      12.1 tok/s  TTFT p50   193.9 ms  errors 0
+   chat          c=4   rep=0     102.1 tok/s  TTFT p50   613.7 ms  errors 0
+   chat          c=4   rep=1     103.2 tok/s  TTFT p50   602.7 ms  errors 0
+   rag           c=1   rep=0      14.8 tok/s  TTFT p50  1522.1 ms  errors 0
+   rag           c=1   rep=1      15.3 tok/s  TTFT p50  1507.7 ms  errors 0
+   rag           c=4   rep=0      30.2 tok/s  TTFT p50  2968.7 ms  errors 0
+   rag           c=4   rep=1      29.9 tok/s  TTFT p50  3012.4 ms  errors 0
+== server clock-3b-fp16: 8 points
+   ready in 167 s
+   chat          c=1   rep=0      16.7 tok/s  TTFT p50   160.0 ms  errors 0
+   chat          c=1   rep=1      17.1 tok/s  TTFT p50   160.1 ms  errors 0
+   chat          c=4   rep=0     115.4 tok/s  TTFT p50   491.2 ms  errors 0
+   chat          c=4   rep=1     116.0 tok/s  TTFT p50   474.2 ms  errors 0
+   rag           c=1   rep=0      15.5 tok/s  TTFT p50  1485.3 ms  errors 0
+   rag           c=1   rep=1      15.8 tok/s  TTFT p50  1484.9 ms  errors 0
+   rag           c=4   rep=0      30.9 tok/s  TTFT p50  3670.2 ms  errors 0
+   rag           c=4   rep=1      30.9 tok/s  TTFT p50  3674.4 ms  errors 0
