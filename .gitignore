@@ -17,10 +17,6 @@ results/raw/
 .env
 *.token
 
-# Local agent context
-CLAUDE.md
-.claude/
-
 # Dry runs on the fake server (laptop)
 results/dry_run/
 figures/dry_run/
