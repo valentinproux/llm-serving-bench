@@ -136,3 +136,15 @@ def test_cost_formula():
     assert analyze.cost_per_million(1000, 1, 0.5) == pytest.approx(0.5 / 3.6)
     assert analyze.cost_per_million(1000, 2, 0.5) == pytest.approx(1.0 / 3.6)
     assert analyze.cost_per_million(1000, 1, None) is None
+
+
+def test_readme_block_shows_quality_and_hides_an_empty_cost_column():
+    agg = dict.fromkeys(
+        ("output_tokens_per_s", "ttft_p50_s", "ttft_p99_s", "tpot_p50_s", "latency_p99_s", "tps_cv"), 0.01
+    ) | {"server_id": "a", "workload": "chat", "concurrency": 1, "cost_per_m_tokens_eur": None}
+    for cost, columns in ((None, 9), (0.5, 10)):
+        lines = analyze.markdown_table([agg | {"cost_per_m_tokens_eur": cost}]).splitlines()
+        assert {line.count("|") - 1 for line in lines} == {columns}
+        assert ("Cost" in lines[0]) == (cost is not None)
+    assert analyze.readme_block("| speed |", None).startswith("### Speed")
+    assert analyze.readme_block("| speed |", "| quality |").startswith("### Quality\n\n| quality |")

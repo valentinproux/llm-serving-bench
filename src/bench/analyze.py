@@ -151,20 +151,32 @@ def _fmt(x: float | None, scale: float = 1.0, digits: int = 1) -> str:
 
 
 def markdown_table(aggs: list[dict]) -> str:
+    with_cost = any(a["cost_per_m_tokens_eur"] is not None for a in aggs)  # no price, no empty column
     head = (
         "| Server | Workload | Conc. | Output tok/s | TTFT p50 (ms) | TTFT p99 (ms) | TPOT p50 (ms) | "
-        "Latency p99 (s) | Cost / 1M tok (EUR) | CV tok/s |"
+        f"Latency p99 (s) | {'Cost / 1M tok (EUR) | ' if with_cost else ''}CV tok/s |"
     )
-    sep = "|" + "---|" * 10
+    sep = "|" + "---|" * (10 if with_cost else 9)
     lines = [head, sep]
     for a in aggs:
+        cost = f"{_fmt(a['cost_per_m_tokens_eur'], 1, 3)} | " if with_cost else ""
         lines.append(
             f"| {a['server_id']} | {a['workload']} | {a['concurrency']} | {_fmt(a['output_tokens_per_s'])} | "
             f"{_fmt(a['ttft_p50_s'], 1000)} | {_fmt(a['ttft_p99_s'], 1000)} | {_fmt(a['tpot_p50_s'], 1000)} | "
-            f"{_fmt(a['latency_p99_s'], 1, 2)} | {_fmt(a['cost_per_m_tokens_eur'], 1, 3)} | "
+            f"{_fmt(a['latency_p99_s'], 1, 2)} | {cost}"
             f"{_fmt(a['tps_cv'], 100)} % |"
         )
     return "\n".join(lines)
+
+
+def readme_block(speed: str, quality: str | None) -> str:
+    """Generated part of the README: quality in the open, the long speed table folded."""
+    parts = [f"### Quality\n\n{quality}\n"] if quality else []
+    parts.append(
+        "### Speed\n\n<details>\n<summary>Every measured point (mean of 3 repetitions)</summary>\n\n"
+        f"{speed}\n\n</details>"
+    )
+    return "\n".join(parts)
 
 
 def update_readme(readme: Path, table: str) -> bool:
@@ -281,7 +293,8 @@ def main(argv: list[str] | None = None) -> None:
 
     results, fig_dir = Path(args.results), Path(args.figures)
     fig_dir.mkdir(parents=True, exist_ok=True)
-    if qtable := quality_table(results):
+    qtable = quality_table(results)
+    if qtable:
         print(qtable)
     rows = load_rows(results, exclude_series=tuple(args.exclude_series))
     if not rows:
@@ -309,7 +322,7 @@ def main(argv: list[str] | None = None) -> None:
     for line in variability_report(aggs) + issues:
         print("warning:", line)
     if not args.no_readme:
-        ok = update_readme(Path(args.readme), table)
+        ok = update_readme(Path(args.readme), readme_block(table, qtable))
         print("README table updated" if ok else f"no {README_START} markers in {args.readme}, table not written")
 
 
