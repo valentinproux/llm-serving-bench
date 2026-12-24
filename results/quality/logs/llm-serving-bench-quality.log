@@ -1,0 +1,91 @@
+[{"stream_name":"stderr","time":7.572042456,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.572083185,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.578749475,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.578787509,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.578791829,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.57879459,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.199907668,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.199953336,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.199958763,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.199963063,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.426307858,"data":"Mon Dec 21 15:44:15 2026       \r\n"}
+,{"stream_name":"stdout","time":10.426346643,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":10.426353114,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\r\n"}
+,{"stream_name":"stdout","time":10.42635854,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":10.426363908,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\r\n"}
+,{"stream_name":"stdout","time":10.426369263,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\r\n"}
+,{"stream_name":"stdout","time":10.426374659,"data":"|                                         |                        |               MIG M. |\r\n"}
+,{"stream_name":"stdout","time":10.426380058,"data":"|=========================================+========================+======================|\r\n"}
+,{"stream_name":"stdout","time":10.47771692,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":10.47774631,"data":"| N/A   57C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":10.477749818,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":10.47775256,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":10.47775523,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\r\n"}
+,{"stream_name":"stdout","time":10.477757688,"data":"| N/A   55C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\r\n"}
+,{"stream_name":"stdout","time":10.477761147,"data":"|                                         |                        |                  N/A |\r\n"}
+,{"stream_name":"stdout","time":10.477790779,"data":"+-----------------------------------------+------------------------+----------------------+\r\n"}
+,{"stream_name":"stdout","time":10.477795655,"data":"\r\n"}
+,{"stream_name":"stdout","time":10.477799504,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stdout","time":10.477803204,"data":"| Processes:                                                                              |\r\n"}
+,{"stream_name":"stdout","time":10.4778069,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\r\n"}
+,{"stream_name":"stdout","time":10.47781052,"data":"|        ID   ID                                                               Usage      |\r\n"}
+,{"stream_name":"stdout","time":10.477814152,"data":"|=========================================================================================|\r\n"}
+,{"stream_name":"stdout","time":10.477817813,"data":"|  No running processes found                                                             |\r\n"}
+,{"stream_name":"stdout","time":10.477821612,"data":"+-----------------------------------------------------------------------------------------+\r\n"}
+,{"stream_name":"stderr","time":10.91308434,"data":"Cloning into '/tmp/llm-serving-bench'...\n"}
+,{"stream_name":"stderr","time":11.116399753,"data":"Cloning into '/tmp/llm-serving-bench'...\n"}
+,{"stream_name":"stderr","time":11.116423583,"data":"\n"}
+,{"stream_name":"stderr","time":11.116428198,"data":"Cloning into '/tmp/llm-serving-bench'...\n"}
+,{"stream_name":"stdout","time":12.1199514,"data":"03c1ec7804785af23c72b5ef1720a8be3aeae221 Prépare l'étape 4 : vitesse et qualité du 7B quantifié\n"}
+,{"stream_name":"stdout","time":12.119981762,"data":"\n"}
+,{"stream_name":"stdout","time":326.840592392,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":326.840634521,"data":"google-adk 2.7.1 requires opentelemetry-api\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-api 1.46.2 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":326.840639311,"data":"google-adk 2.7.1 requires opentelemetry-sdk\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-sdk 1.46.2 which is incompatible.\r\n"}
+,{"stream_name":"stdout","time":333.734074027,"data":"  Installing build dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":333.784571153,"data":"  Checking if build backend supports build_editable ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":333.987322735,"data":"  Getting requirements to build editable ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":335.810777343,"data":"  Installing backend dependencies ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":336.013921823,"data":"  Preparing editable metadata (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":336.115315136,"data":"  Building editable for llm-serving-bench (pyproject.toml) ... \u001b[?25l\u001b[?25hdone\r\n"}
+,{"stream_name":"stdout","time":349.285869806,"data":"vllm 0.33.0 | torch 2.14.0+cu130 | cuda 13.0 | gpus 2\r\n"}
+,{"stream_name":"stdout","time":362.57560713,"data":"\u001b[1m\u001b[33mwarning\u001b[39m\u001b[0m\u001b[1m:\u001b[0m \u001b[1mThe `UV_SYSTEM_PYTHON` environment variable is deprecated and will be removed in a future release. Use `UV_PIP_SYSTEM_PYTHON` instead.\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":362.575645263,"data":"\u001b[2mUsing Python 3.12.3 environment at: /tmp/lmeval\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":4972.297677123,"data":"== server qwen1.5b-fp16: gsm8k, mmlu\n"}
+,{"stream_name":"stdout","time":4972.298850132,"data":"   gsm8k  0.600  {'strict-match': 0.348, 'flexible-extract': 0.6}  n=250  2.9 min\n"}
+,{"stream_name":"stdout","time":4972.298878269,"data":"   mmlu   0.594  {'acc': 0.593859649122807}  n=1140  3.8 min\n"}
+,{"stream_name":"stdout","time":4972.29888448,"data":"== server qwen7b-awq: gsm8k, mmlu\n"}
+,{"stream_name":"stdout","time":4972.298889268,"data":"   gsm8k  0.836  {'strict-match': 0.168, 'flexible-extract': 0.836}  n=250  8.1 min\n"}
+,{"stream_name":"stdout","time":4972.298894038,"data":"   mmlu   0.712  {'acc': 0.712280701754386}  n=1140  8.3 min\n"}
+,{"stream_name":"stdout","time":4972.298898583,"data":"== server qwen7b-gptq: gsm8k, mmlu\n"}
+,{"stream_name":"stdout","time":4972.298902615,"data":"   gsm8k  0.788  {'strict-match': 0.072, 'flexible-extract': 0.788}  n=250  8.2 min\n"}
+,{"stream_name":"stdout","time":4972.298906845,"data":"   mmlu   0.679  {'acc': 0.6789473684210526}  n=1140  8.4 min\n"}
+,{"stream_name":"stdout","time":4972.29891097,"data":"== server qwen7b-fp16-tp2: gsm8k, mmlu\n"}
+,{"stream_name":"stdout","time":4972.298915146,"data":"   gsm8k  0.824  {'strict-match': 0.228, 'flexible-extract': 0.824}  n=250  5.8 min\n"}
+,{"stream_name":"stdout","time":4972.298919454,"data":"   mmlu   0.698  {'acc': 0.6982456140350877}  n=1140  5.5 min\n"}
+,{"stream_name":"stdout","time":4972.298923644,"data":"== server qwen3b-fp16: gsm8k, mmlu\n"}
+,{"stream_name":"stdout","time":4972.298927704,"data":"   gsm8k  0.712  {'strict-match': 0.008, 'flexible-extract': 0.712}  n=250  5.6 min\n"}
+,{"stream_name":"stdout","time":4972.298931967,"data":"   mmlu   0.663  {'acc': 0.6631578947368421}  n=1140  4.4 min\n"}
+,{"stream_name":"stdout","time":4972.298936138,"data":"--\u003e exit code 0 (quality.log)\n"}
+,{"stream_name":"stdout","time":4973.109479476,"data":"| Task | Server | Questions | Score (%) | Difference with qwen7b-fp16-tp2 (points) |\n"}
+,{"stream_name":"stdout","time":4973.10950792,"data":"|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":4973.109512874,"data":"| gsm8k | qwen1.5b-fp16 | 250 | 60.0 ± 6.1 | -22.4 ± 6.8 |\n"}
+,{"stream_name":"stdout","time":4973.109518065,"data":"| gsm8k | qwen3b-fp16 | 250 | 71.2 ± 5.6 | -11.2 ± 4.9 |\n"}
+,{"stream_name":"stdout","time":4973.109524455,"data":"| gsm8k | qwen7b-awq | 250 | 83.6 ± 4.6 | +1.2 ± 3.4 |\n"}
+,{"stream_name":"stdout","time":4973.109532901,"data":"| gsm8k | qwen7b-fp16-tp2 | 250 | 82.4 ± 4.7 |  |\n"}
+,{"stream_name":"stdout","time":4973.109550366,"data":"| gsm8k | qwen7b-gptq | 250 | 78.8 ± 5.1 | -3.6 ± 4.1 |\n"}
+,{"stream_name":"stdout","time":4973.10955555,"data":"| mmlu | qwen1.5b-fp16 | 1140 | 59.4 ± 2.9 | -10.4 ± 2.9 |\n"}
+,{"stream_name":"stdout","time":4973.109560121,"data":"| mmlu | qwen3b-fp16 | 1140 | 66.3 ± 2.7 | -3.5 ± 2.7 |\n"}
+,{"stream_name":"stdout","time":4973.109565389,"data":"| mmlu | qwen7b-awq | 1140 | 71.2 ± 2.6 | +1.4 ± 1.5 |\n"}
+,{"stream_name":"stdout","time":4973.109570139,"data":"| mmlu | qwen7b-fp16-tp2 | 1140 | 69.8 ± 2.7 |  |\n"}
+,{"stream_name":"stdout","time":4973.10957434,"data":"| mmlu | qwen7b-gptq | 1140 | 67.9 ± 2.7 | -1.9 ± 1.6 |\n"}
+,{"stream_name":"stdout","time":4973.109578439,"data":"no result lines under results/\n"}
+,{"stream_name":"stdout","time":4973.109582575,"data":"--\u003e exit code 0 (analyze.log)\n"}
+,{"stream_name":"stderr","time":4975.93777562,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4975.937813365,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4976.174264011,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4976.174317079,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4977.149958044,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4977.229308425,"data":"[NbConvertApp] Writing 16560 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4980.085234154,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4981.07444049,"data":"[NbConvertApp] Writing 299939 bytes to __results__.html\n"}
+]

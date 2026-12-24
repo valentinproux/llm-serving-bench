@@ -1,0 +1,15 @@
+== server qwen1.5b-fp16: gsm8k, mmlu
+   gsm8k  0.600  {'strict-match': 0.348, 'flexible-extract': 0.6}  n=250  2.9 min
+   mmlu   0.594  {'acc': 0.593859649122807}  n=1140  3.8 min
+== server qwen7b-awq: gsm8k, mmlu
+   gsm8k  0.836  {'strict-match': 0.168, 'flexible-extract': 0.836}  n=250  8.1 min
+   mmlu   0.712  {'acc': 0.712280701754386}  n=1140  8.3 min
+== server qwen7b-gptq: gsm8k, mmlu
+   gsm8k  0.788  {'strict-match': 0.072, 'flexible-extract': 0.788}  n=250  8.2 min
+   mmlu   0.679  {'acc': 0.6789473684210526}  n=1140  8.4 min
+== server qwen7b-fp16-tp2: gsm8k, mmlu
+   gsm8k  0.824  {'strict-match': 0.228, 'flexible-extract': 0.824}  n=250  5.8 min
+   mmlu   0.698  {'acc': 0.6982456140350877}  n=1140  5.5 min
+== server qwen3b-fp16: gsm8k, mmlu
+   gsm8k  0.712  {'strict-match': 0.008, 'flexible-extract': 0.712}  n=250  5.6 min
+   mmlu   0.663  {'acc': 0.6631578947368421}  n=1140  4.4 min
