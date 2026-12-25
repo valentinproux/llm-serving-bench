@@ -1,0 +1,43 @@
+note: no T4 hourly price in configs/pricing.yaml, cost columns left empty
+| Server | Workload | Conc. | Output tok/s | TTFT p50 (ms) | TTFT p99 (ms) | TPOT p50 (ms) | Latency p99 (s) | Cost / 1M tok (EUR) | CV tok/s |
+|---|---|---|---|---|---|---|---|---|---|
+| qwen7b-awq | batch | 1 | 33.3 | 491.4 | 495.5 | 26.4 | 3.86 |  | 0.1 % |
+| qwen7b-awq | batch | 4 | 90.8 | 1909.7 | 1918.6 | 29.4 | 5.65 |  | 0.1 % |
+| qwen7b-awq | batch | 16 | 154.6 | 4302.2 | 7617.2 | 68.9 | 15.14 |  | 0.2 % |
+| qwen7b-awq | batch | 64 | 184.1 | 5471.6 | 31096.3 | 303.1 | 69.52 |  | 0.0 % |
+| qwen7b-awq | chat | 1 | 37.3 | 248.3 | 253.9 | 25.9 | 6.92 |  | 0.1 % |
+| qwen7b-awq | chat | 4 | 125.3 | 915.6 | 922.3 | 28.5 | 8.20 |  | 0.0 % |
+| qwen7b-awq | chat | 16 | 292.0 | 2956.3 | 3643.5 | 43.4 | 14.26 |  | 0.2 % |
+| qwen7b-awq | chat | 64 | 424.2 | 4878.7 | 14631.1 | 132.2 | 48.35 |  | 0.0 % |
+| qwen7b-awq | rag | 1 | 13.8 | 2855.5 | 2865.6 | 28.5 | 4.66 |  | 0.0 % |
+| qwen7b-awq | rag | 4 | 18.7 | 7118.4 | 10497.8 | 104.1 | 15.65 |  | 0.0 % |
+| qwen7b-awq | rag | 16 | 20.5 | 8637.8 | 43926.1 | 653.8 | 85.12 |  | 0.0 % |
+| qwen7b-awq | rag | 64 | 20.8 | 35793.5 | 185525.4 | 2544.0 | 345.85 |  | 0.0 % |
+| qwen7b-fp16-tp2 | batch | 1 | 18.0 | 343.3 | 391.0 | 53.2 | 7.48 |  | 0.2 % |
+| qwen7b-fp16-tp2 | batch | 4 | 87.8 | 1162.3 | 1188.5 | 36.7 | 5.85 |  | 0.2 % |
+| qwen7b-fp16-tp2 | batch | 16 | 199.0 | 2415.5 | 4413.6 | 61.1 | 11.44 |  | 0.1 % |
+| qwen7b-fp16-tp2 | batch | 64 | 290.6 | 3136.2 | 17780.3 | 194.4 | 42.50 |  | 0.2 % |
+| qwen7b-fp16-tp2 | chat | 1 | 18.6 | 190.4 | 212.2 | 53.9 | 14.76 |  | 4.2 % |
+| qwen7b-fp16-tp2 | chat | 4 | 104.5 | 599.3 | 617.4 | 36.1 | 9.84 |  | 0.2 % |
+| qwen7b-fp16-tp2 | chat | 16 | 307.0 | 1120.9 | 2029.2 | 47.9 | 13.76 |  | 0.1 % |
+| qwen7b-fp16-tp2 | chat | 64 | 587.5 | 2621.1 | 8144.1 | 98.5 | 32.94 |  | 0.1 % |
+| qwen7b-fp16-tp2 | rag | 1 | 15.8 | 1525.7 | 1586.9 | 40.1 | 4.12 |  | 0.3 % |
+| qwen7b-fp16-tp2 | rag | 4 | 29.8 | 3043.9 | 5617.8 | 87.9 | 10.14 |  | 0.2 % |
+| qwen7b-fp16-tp2 | rag | 16 | 37.1 | 4559.0 | 23217.4 | 364.0 | 46.18 |  | 0.2 % |
+| qwen7b-fp16-tp2 | rag | 64 | 39.1 | 6386.6 | 96360.3 | 1554.6 | 194.19 |  | 0.0 % |
+| qwen7b-gptq | batch | 1 | 34.1 | 496.2 | 499.7 | 25.6 | 3.76 |  | 0.1 % |
+| qwen7b-gptq | batch | 4 | 91.6 | 1927.7 | 1939.6 | 28.8 | 5.61 |  | 0.1 % |
+| qwen7b-gptq | batch | 16 | 154.2 | 4339.8 | 7709.0 | 68.8 | 15.21 |  | 0.1 % |
+| qwen7b-gptq | batch | 64 | 182.4 | 5532.0 | 31478.9 | 305.4 | 70.24 |  | 0.0 % |
+| qwen7b-gptq | chat | 1 | 38.3 | 249.8 | 254.3 | 25.2 | 6.70 |  | 0.1 % |
+| qwen7b-gptq | chat | 4 | 128.6 | 926.0 | 939.8 | 27.6 | 7.99 |  | 0.1 % |
+| qwen7b-gptq | chat | 16 | 293.3 | 2762.4 | 3607.7 | 43.9 | 14.11 |  | 0.2 % |
+| qwen7b-gptq | chat | 64 | 421.6 | 4935.7 | 14786.6 | 132.9 | 48.69 |  | 0.1 % |
+| qwen7b-gptq | rag | 1 | 13.9 | 2854.7 | 2868.1 | 27.8 | 4.64 |  | 0.0 % |
+| qwen7b-gptq | rag | 4 | 18.7 | 7124.9 | 10531.2 | 103.6 | 15.64 |  | 0.1 % |
+| qwen7b-gptq | rag | 16 | 20.4 | 8701.5 | 44098.4 | 658.0 | 85.53 |  | 0.0 % |
+| qwen7b-gptq | rag | 64 | 20.4 | 38978.7 | 189545.2 | 2556.2 | 350.76 |  | 0.0 % |
+wrote /kaggle/working/figures/latency_throughput_batch.png
+wrote /kaggle/working/figures/latency_throughput_chat.png
+wrote /kaggle/working/figures/latency_throughput_rag.png
+quality vs cost figure skipped (needs quality scores and a price)
