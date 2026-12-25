@@ -67,6 +67,17 @@ def load_quality(results_dir: Path) -> dict[str, dict[str, float]]:
     return dict(out)
 
 
+def num_questions(results_dir: Path, task: str) -> int | None:
+    """Questions per server for `task`, or None when servers did not answer the same number."""
+    counts = {
+        r["n"]
+        for path in (results_dir / "quality").glob("*.jsonl")
+        for r in map(json.loads, path.read_text().splitlines())
+        if r["task"] == task
+    }
+    return counts.pop() if len(counts) == 1 else None
+
+
 def quality_table(results_dir: Path, reference: str = "qwen7b-fp16-tp2") -> str | None:
     """Scores with a 95 % interval, and the difference with the reference on the same questions."""
     answers: dict[tuple[str, str], dict[str, int]] = {}
@@ -240,33 +251,64 @@ def quality_cost_points(aggs: list[dict], quality: dict[str, dict[str, float]], 
                     "cost": best["cost_per_m_tokens_eur"],
                     "quality": scores[task],
                     "concurrency": best["concurrency"],
+                    "num_gpus": best["num_gpus"],
                 }
             )
     return pts
 
 
-def plot_quality_cost(pts: list[dict], task: str, workload: str, fig_dir: Path) -> Path | None:
+def plot_quality_cost(
+    pts: list[dict], task: str, workload: str, fig_dir: Path, questions: int | None = None
+) -> Path | None:
+    """Central figure. With the number of questions, each score gets its 95 % interval (normal approximation)."""
     if not pts:
         return None
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 
-    fig, ax = plt.subplots(figsize=(6.5, 4.5))
-    xy = [(p["cost"], p["quality"]) for p in pts]
-    ax.scatter(*zip(*xy), zorder=3)
-    for p in pts:
-        ax.annotate(p["server_id"], (p["cost"], p["quality"]), textcoords="offset points", xytext=(5, 4), fontsize=8)
+    blue, muted = "#257de0", "#666666"
+    fig, ax = plt.subplots(figsize=(8, 4.8))
+    xy = [(p["cost"], 100 * p["quality"]) for p in pts]
     front = pareto_front(xy)
-    ax.step([xy[i][0] for i in front], [xy[i][1] for i in front], where="post", color="C3", label="Pareto front")
-    ax.set(
-        xscale="log",
-        xlabel=f"EUR per 1M generated tokens (workload '{workload}', best concurrency)",
-        ylabel=f"{task} score",
+    ax.step(
+        [xy[i][0] for i in front], [xy[i][1] for i in front], where="post", color=muted, linewidth=1.5, linestyle="--"
     )
-    ax.grid(alpha=0.3)
-    ax.legend()
+    for i, (p, (x, y)) in enumerate(zip(pts, xy)):
+        on_front = i in front
+        if questions:
+            half = 1.96 * (y * (100 - y) / questions) ** 0.5
+            ax.errorbar(x, y, yerr=half, color=blue if on_front else muted, alpha=0.45, linewidth=1.5)
+        ax.scatter(
+            x, y, s=60, zorder=3, edgecolors=blue if on_front else muted, facecolors=blue if on_front else "white"
+        )
+        gpus = f", {p['num_gpus']} GPUs" if p.get("num_gpus", 1) > 1 else ""
+        # A close neighbor on the right: the name goes on the left.
+        left = any(q[0] > x and math.log(q[0] / x) < 0.35 for q in xy)
+        ax.annotate(
+            f"{p['server_id']}{gpus}\n{y:.0f} %, €{x:.2f}",
+            (x, y),
+            textcoords="offset points",
+            xytext=(-8 if left else 8, 4),
+            ha="right" if left else "left",
+            va="bottom",
+            fontsize=8.5,
+        )
+    lo, hi = min(x for x, _ in xy), max(x for x, _ in xy)
+    ticks = [t for t in (0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 5, 10, 20, 50) if lo * 0.8 <= t <= hi * 1.5]
+    ax.set_xscale("log")
+    ax.set_xlim(lo * 0.85, hi * 1.6)  # room for the labels on the right
+    ax.xaxis.set_major_locator(FixedLocator(ticks))
+    ax.xaxis.set_minor_locator(NullLocator())
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"€{v:g}"))
+    ax.set_xlabel(f"cost per 1M generated tokens, '{workload}' workload at its cheapest load (log scale)", color=muted)
+    ax.set_ylabel(f"{task.upper()} score (%)", color=muted)
+    ax.set_title("Quality against cost: filled points and dashed line = best trade-offs", loc="left", fontsize=11)
+    ax.grid(alpha=0.25)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.tick_params(colors=muted)
     fig.tight_layout()
     path = fig_dir / f"quality_vs_cost_{task}.png"
     fig.savefig(path, dpi=150)
@@ -310,7 +352,8 @@ def main(argv: list[str] | None = None) -> None:
     for p in plot_latency_throughput(aggs, fig_dir):
         print(f"wrote {p}")
     pts = quality_cost_points(aggs, load_quality(results), args.quality_task, args.cost_workload)
-    path = plot_quality_cost(pts, args.quality_task, args.cost_workload, fig_dir)
+    questions = num_questions(results, args.quality_task)
+    path = plot_quality_cost(pts, args.quality_task, args.cost_workload, fig_dir, questions)
     print(f"wrote {path}" if path else "quality vs cost figure skipped (needs quality scores and a price)")
 
     issues = [

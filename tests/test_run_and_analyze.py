@@ -118,12 +118,12 @@ def test_pareto_front():
 
 def test_quality_cost_and_readme(tmp_path):
     aggs = [
-        {"server_id": "a", "workload": "batch", "concurrency": c, "cost_per_m_tokens_eur": cost}
+        {"server_id": "a", "workload": "batch", "concurrency": c, "num_gpus": 1, "cost_per_m_tokens_eur": cost}
         for c, cost in ((1, 2.0), (16, 0.3))
     ]
     pts = analyze.quality_cost_points(aggs, {"a": {"gsm8k": 0.7}, "b": {"gsm8k": 0.9}}, "gsm8k", "batch")
-    assert pts == [{"server_id": "a", "cost": 0.3, "quality": 0.7, "concurrency": 16}]
-    assert analyze.plot_quality_cost(pts, "gsm8k", "batch", tmp_path).exists()
+    assert pts == [{"server_id": "a", "cost": 0.3, "quality": 0.7, "concurrency": 16, "num_gpus": 1}]
+    assert analyze.plot_quality_cost(pts, "gsm8k", "batch", tmp_path, questions=250).exists()
 
     readme = tmp_path / "README.md"
     readme.write_text(f"intro\n{analyze.README_START}\nold\n{analyze.README_END}\nend\n")

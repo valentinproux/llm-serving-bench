@@ -1,7 +1,9 @@
 # Public on-demand price of one NVIDIA T4, used for the cost per million tokens.
-# To fill in from a provider's public price page, with the link and the date it was read. Left empty on purpose:
-# no figure is used until it has been checked.
-t4_hourly_eur: null
-source_url: null
-accessed: null
-note: null
+# AWS EC2 g4dn.xlarge (one T4, 4 vCPUs, 16 GiB of memory), Linux, on demand, Paris (eu-west-3): 0.615 USD per hour,
+# excluding tax, storage and network. Converted at the ECB reference rate of 2026-12-24: 1 EUR = 1.0695 USD.
+t4_hourly_eur: 0.575
+source_url: https://aws.amazon.com/ec2/pricing/on-demand/
+accessed: 2026-12-25
+note: >-
+  Price read in the data file behind the AWS page. A two-GPU server is counted as twice this price, which favors it:
+  AWS sells no g4dn machine with two T4, and the four-T4 g4dn.12xlarge costs 4.574 USD per hour (1.14 per GPU).
